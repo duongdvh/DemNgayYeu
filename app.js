@@ -578,11 +578,40 @@ function setupPointerEffects() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(pointer: fine)');
   const layer = $('pointer-effects');
+  let follower;
   let previous = 0;
-  reduced.addEventListener('change', () => { if (reduced.matches) layer.replaceChildren(); });
+  let frame = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  function clearEffects() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    follower = null;
+    layer.replaceChildren();
+  }
+
+  function moveFollower() {
+    frame = 0;
+    if (follower) follower.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+  }
+
+  reduced.addEventListener('change', () => { if (reduced.matches) clearEffects(); });
+  finePointer.addEventListener('change', () => { if (!finePointer.matches) clearEffects(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearEffects(); });
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) clearEffects(); });
+
   document.addEventListener('pointermove', event => {
-    if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse'
-        || document.hidden || event.timeStamp - previous < 110 || layer.childElementCount >= 8) return;
+    if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse' || document.hidden) return;
+    if (!follower) {
+      follower = el('span', 'pointer-follower', '♥');
+      layer.append(follower);
+    }
+    targetX = event.clientX + 14;
+    targetY = event.clientY + 12;
+    if (!frame) frame = requestAnimationFrame(moveFollower);
+
+    if (event.timeStamp - previous < 90 || layer.childElementCount >= 9) return;
     previous = event.timeStamp;
     const spark = el('span', 'pointer-spark', '♥');
     spark.style.left = event.clientX + 'px';

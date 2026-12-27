@@ -93,7 +93,7 @@ Danh sách tự tạo nằm ở `music/playlist.json`. Có thể dùng `LOVE_CON
 
 ### Hiệu ứng giao diện
 
-Màn hình mở khóa có các biểu tượng chuyển động nhẹ. Khi dùng chuột, con trỏ để lại trái tim nhỏ. Hiệu ứng được tắt khi thiết bị yêu cầu giảm chuyển động. Mã DDMM chỉ là hiệu ứng trang trí và được lưu theo ngày bắt đầu trên từng trình duyệt.
+Màn hình mở khóa có các biểu tượng chuyển động nhẹ. Khi dùng chuột, một trái tim đi theo con trỏ và để lại vệt tim nhỏ. Các thẻ nhấc nhẹ khi di chuột, còn màn hình mở khóa và bộ đếm có chuyển động trang trí. Hiệu ứng được tắt khi thiết bị yêu cầu giảm chuyển động. Mã DDMM chỉ là hiệu ứng trang trí và được lưu theo ngày bắt đầu trên từng trình duyệt.
 
 ## Kiểm tra và triển khai
 

@@ -366,3 +366,46 @@
 @media (prefers-reduced-motion: reduce) {
   .pointer-spark, .lock-decor span { animation: none; }
 }
+
+/* Small, decorative motion uses transforms and opacity. */
+.pointer-follower {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #b25392;
+  font-size: 17px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px #fff);
+  pointer-events: none;
+}
+.lock-decor span:nth-child(5) { top: 9%; left: 45%; font-size: 2rem; animation-delay: -1.5s; }
+.lock-decor span:nth-child(6) { bottom: 12%; left: 47%; font-size: 1.8rem; animation-delay: -2.5s; }
+.lock-heart { animation: heart-breathe 3.5s ease-in-out infinite; }
+@keyframes heart-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+.hero-counter { position: relative; isolation: isolate; overflow: hidden; }
+.hero-counter::before, .hero-counter::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .16;
+  background: var(--hero-accent);
+  animation: cover-drift 8s ease-in-out infinite alternate;
+}
+.hero-counter::before { top: -95px; right: -35px; }
+.hero-counter::after { bottom: -110px; left: 30%; animation-delay: -4s; }
+@keyframes cover-drift { to { transform: translate3d(-18px, 20px, 0) scale(1.14); } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .today-card, .memory-panel .memory { transition: transform .2s ease, box-shadow .2s ease; }
+  .today-card:hover, .memory-panel .memory:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer-follower, .pointer-spark { display: none; }
+  .lock-heart, .lock-decor span, .hero-counter::before, .hero-counter::after { animation: none; }
+}
