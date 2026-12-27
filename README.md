@@ -23,7 +23,7 @@ Bản mẫu dùng chung giao diện với nhật ký. Thay đổi trong bản m�
 | Hoạt động cặp đôi | Dùng vòng quay ăn gì, đi đâu, lọ sao, ôm SOS, voucher, checklist, thư tay và viên nang thời gian. |
 | Trò chơi và chia sẻ | Chơi bắt tim, lật hình, đo ăn ý, tải ảnh Story PNG 9:16 hoặc sao chép liên kết. Nút thả tim có hiệu ứng nhẹ và tôn trọng cài đặt giảm chuyển động. |
 | Nhạc và giao diện | Chọn một trong bốn bảng màu Pastel, Xanh biển, Đêm và Hoàng hôn. Phát nhạc từ danh sách dự án hoặc chọn tệp âm thanh trên máy. |
-| Sao lưu | Xuất và khôi phục JSON cho tâm trạng hôm nay, kỷ niệm, kế hoạch, voucher, lượt tim, vòng quay, điểm bắt tim và giao diện. |
+| Sao lưu | Xuất và khôi phục JSON cho tên, ngày bắt đầu, ảnh đại diện, tâm trạng, kỷ niệm, kế hoạch, voucher, lượt tim, vòng quay, điểm bắt tim và giao diện. |
 
 ## Chạy trên máy
 
@@ -41,7 +41,7 @@ python -m http.server 8080
 
 ## Tùy chỉnh nhật ký
 
-Bấm **Chỉnh tên và ngày bắt đầu** trên trang để lưu thông tin trên trình duyệt. Ngày được tính từ 00:00 theo giờ Việt Nam. Thông tin này không nằm trong bản sao lưu JSON.
+Bấm **Chỉnh tên và ngày bắt đầu** trên trang để lưu thông tin trên trình duyệt. Ngày được tính từ 00:00 theo giờ Việt Nam. Thông tin này được đưa vào bản sao lưu JSON.
 
 
 Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hiển thị **Người 1** và **Người 2**. Mật mã trang trí mặc định là `0101` và nút mở nhanh đang bật.
@@ -72,9 +72,24 @@ Danh sách tự tạo nằm ở `music/playlist.json`. Có thể dùng `LOVE_CON
 ### Sao lưu, khôi phục và quyền riêng tư
 
 - Ở cuối nhật ký, chọn **Tải bản sao lưu**. Chuyển sang trình duyệt mới, mở **Chọn bản sao lưu** và xác nhận.
-- Khôi phục thay thế dữ liệu cục bộ hiện tại. Bản sao lưu có thể chứa ảnh hoặc đường dẫn ảnh nên hãy lưu riêng, tránh đưa lên repo công khai. Ảnh đại diện đã đổi chỉ lưu trên trình duyệt và không nằm trong bản sao lưu. Nhạc đã chọn, tệp ảnh của dự án và cấu hình trong `app.js` cũng không được xuất.
+- Khôi phục thay thế dữ liệu cục bộ hiện tại. Bản sao lưu có thể chứa ảnh hoặc đường dẫn ảnh nên hãy lưu riêng, tránh đưa lên repo công khai. Ảnh đại diện và thông tin hai người được đưa vào bản sao lưu. Nhạc đã chọn, tệp ảnh của dự án và cấu hình trong `app.js` không được xuất.
 - Nhật ký lưu thay đổi bằng `localStorage` theo địa chỉ trang web và trình duyệt. Dữ liệu không tự đồng bộ giữa hai thiết bị.
 - Màn hình mật mã chỉ để trang trí. Trang GitHub Pages công khai, nên mọi người có thể đọc cấu hình và tài nguyên đã được đưa lên repo.
+
+### Những vấn đề thường gặp
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| Tên hoặc ảnh chưa hiện trên thiết bị khác | Dữ liệu lưu theo trình duyệt. Xuất bản sao lưu trên thiết bị cũ và khôi phục trên thiết bị mới. |
+| Khôi phục bản sao lưu cũ | Bản sao lưu phiên bản 1 vẫn hoạt động và giữ tên, ngày bắt đầu, ảnh đại diện hiện có. |
+| Tệp khôi phục không hợp lệ hoặc quá lớn | Chọn đúng tệp JSON của Đếm Ngày Yêu, dung lượng tối đa 16 MB. |
+| Không lưu được dữ liệu | Kiểm tra quyền lưu trữ và dung lượng trình duyệt. Sao lưu dữ liệu hiện có trước khi dọn bộ nhớ. |
+| Website chưa hiện bản mới | Tải lại trang. Trên máy tính có thể dùng Ctrl+F5. |
+
+### Cập nhật
+
+- Bản cập nhật này bổ sung tên, ngày bắt đầu và ảnh đại diện vào bản sao lưu. Bản sao lưu cũ vẫn tương thích.
+- Các nút sao lưu dễ thao tác hơn trên màn hình nhỏ.
 
 ## Kiểm tra và triển khai
 

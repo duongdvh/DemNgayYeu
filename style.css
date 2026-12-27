@@ -337,3 +337,10 @@
 }
 .avatar-form label { font-weight: 650; }
 .avatar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Clearer focus and touch feedback for the diary controls. */
+.avatar-trigger:focus-visible { outline-offset: 4px; }
+#backup-panel .button-row { justify-content: flex-start; }
+@media (max-width: 460px) {
+  #backup-panel .button-row > * { flex: 1 1 180px; justify-content: center; }
+}

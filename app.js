@@ -320,13 +320,21 @@ function renderAnniversary() {
     : `Còn ${remaining.toLocaleString('vi-VN')} ngày đến kỷ niệm ${years} năm (${dateLabel}).`;
 }
 
-const backupKeys = ['theme', 'hearts', 'wheel', 'bucket', 'coupons', 'memories', 'catch-high', 'mood'];
-const backupLimit = 6 * 1024 * 1024;
+const legacyBackupKeys = ['theme', 'hearts', 'wheel', 'bucket', 'coupons', 'memories', 'catch-high', 'mood'];
+const backupKeys = [...legacyBackupKeys, 'couple', 'avatar-boy', 'avatar-girl'];
+const backupLimit = 16 * 1024 * 1024;
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isString = value => typeof value === 'string';
 const isCount = value => Number.isSafeInteger(value) && value >= 0;
 const stringList = value => Array.isArray(value) && value.every(isString);
 const backupValidators = {
+  couple: value => isRecord(value) && typeof value.boy === 'string' && value.boy.trim().length > 0 && value.boy.length <= 40
+    && typeof value.girl === 'string' && value.girl.trim().length > 0 && value.girl.length <= 40
+    && typeof value.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.startDate)
+    && Number.isFinite(new Date(value.startDate + 'T00:00:00+07:00').getTime())
+    && new Date(value.startDate + 'T00:00:00Z').toISOString().slice(0,10) === value.startDate,
+  'avatar-boy': value => value === null || (typeof value === 'string' && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)),
+  'avatar-girl': value => value === null || (typeof value === 'string' && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)),
   theme: value => ['dreamy','skyblue','galaxy','sunset'].includes(value),
   hearts: isCount,
   'catch-high': isCount,
@@ -344,24 +352,25 @@ const backupValidators = {
 
 function parseBackup(contents) {
   const backup = JSON.parse(contents);
-  if (!isRecord(backup) || backup.app !== 'DemNgayYeu' || backup.version !== 1
+  if (!isRecord(backup) || backup.app !== 'DemNgayYeu' || ![1, 2].includes(backup.version)
       || !isRecord(backup.data) || !Object.entries(backup.data).every(([key, value]) =>
-        backupKeys.includes(key) && backupValidators[key](value))) {
+        (backup.version === 1 ? legacyBackupKeys : backupKeys).includes(key) && backupValidators[key](value))) {
     throw new Error('Invalid backup');
   }
-  return backup.data;
+  return backup;
 }
 
-function restoreBackup(data) {
-  const previous = backupKeys.map(key => [key, localStorage.getItem('demngayyeu:' + key)]);
+function restoreBackup(backup) {
+  const keys = backup.version === 1 ? legacyBackupKeys : backupKeys;
+  const previous = keys.map(key => [key, localStorage.getItem('demngayyeu:' + key)]);
   const replace = entries => {
-    for (const key of backupKeys) localStorage.removeItem('demngayyeu:' + key);
+    for (const key of keys) localStorage.removeItem('demngayyeu:' + key);
     for (const [key, value] of entries) {
       if (value !== null) localStorage.setItem('demngayyeu:' + key, value);
     }
   };
   try {
-    replace(Object.entries(data).map(([key, value]) => [key, JSON.stringify(value)]));
+    replace(Object.entries(backup.data).map(([key, value]) => [key, JSON.stringify(value)]));
   } catch {
     try { replace(previous); }
     catch { return 'Không thể hoàn tác đầy đủ. Hãy giữ tệp sao lưu để thử lại.'; }
@@ -379,8 +388,9 @@ function setupBackups() {
         const value = localStorage.getItem('demngayyeu:' + key);
         if (value !== null) data[key] = JSON.parse(value);
       }
-      const contents = JSON.stringify({app:'DemNgayYeu', version:1, data});
+      const contents = JSON.stringify({app:'DemNgayYeu', version:2, data});
       parseBackup(contents);
+      if (new Blob([contents]).size > backupLimit) { status.textContent = 'Bản sao lưu vượt quá 16 MB.'; return; }
       const url = URL.createObjectURL(new Blob([contents], {type:'application/json'}));
       const link = el('a');
       link.href = url;
@@ -401,11 +411,11 @@ function setupBackups() {
       if (file.size > backupLimit) throw new Error('Backup too large');
       data = parseBackup(await file.text());
     } catch {
-      status.textContent = 'Tệp sao lưu không hợp lệ hoặc vượt quá 6 MB.';
+      status.textContent = 'Tệp sao lưu không hợp lệ hoặc vượt quá 16 MB.';
       return;
     }
     const content = el('div');
-    content.append(el('p', '', 'Khôi phục sẽ thay thế dữ liệu nhật ký hiện có trên trình duyệt này.'),
+    content.append(el('p', '', data.version === 1 ? 'Bản sao lưu cũ sẽ khôi phục nhật ký và giữ tên, ngày bắt đầu cùng ảnh đại diện hiện tại.' : 'Khôi phục sẽ thay thế dữ liệu nhật ký, tên, ngày bắt đầu và ảnh đại diện hiện có trên trình duyệt này.'),
       btn('Khôi phục dữ liệu', () => {
         try { status.textContent = restoreBackup(data); }
         catch { status.textContent = 'Trình duyệt không cho phép lưu dữ liệu.'; }
