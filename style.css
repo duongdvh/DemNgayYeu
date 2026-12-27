@@ -1,18 +1,30 @@
 /* Shared colors and contrast pairs for the four themes. */
 :root {
   color-scheme: light;
-  --bg: #f4f1e8;
-  --surface: #fdfbf5;
-  --line: #d7d7c8;
-  --ink: #202c23;
-  --muted: #505d4f;
-  --accent: #38593f;
-  --soft: #e8ebd8;
-  --hero-bg: #253e33;
-  --hero-ink: #faf7e9;
-  --hero-accent: #e7e9bf;
-  --shadow: 0 14px 36px #20352514;
+  --bg: #f8f6fc;
+  --surface: #fffdfd;
+  --line: #e1d9ea;
+  --ink: #30243e;
+  --muted: #62546c;
+  --accent: #6b4285;
+  --soft: #eee5f7;
+  --hero-bg: #e8dcf6;
+  --hero-ink: #37274d;
+  --hero-accent: #674183;
+  --hero-gradient: linear-gradient(148deg, #f1dcf0, #e5dcfa 53%, #dceefa);
+  --cover-gradient: linear-gradient(130deg, #fffdfd, #fff1ef);
+  --mood-surface: #fdf0eb;
+  --question-surface: #eee8fa;
+  --idea-surface: #e8f4ee;
+  --shadow: 0 14px 36px #42235d14;
   --radius: 18px;
+}
+[data-theme]:not([data-theme=dreamy]) {
+  --hero-gradient: var(--hero-bg);
+  --cover-gradient: var(--surface);
+  --mood-surface: var(--surface);
+  --question-surface: var(--soft);
+  --idea-surface: var(--surface);
 }
 [data-theme=skyblue] {
   --bg:#eef2f2; --surface:#f8fcfd; --line:#c9d8df; --ink:#1c3040;
@@ -108,7 +120,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--hero-bg);
+  background: var(--hero-gradient, var(--hero-bg));
   color: var(--hero-accent);
   flex-shrink: 0;
   font-size: 1.02rem;
@@ -118,7 +130,7 @@
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: var(--surface);
+  background: var(--cover-gradient, var(--surface));
   overflow: hidden;
 }
 .hero-intro {
@@ -149,7 +161,7 @@
   align-content: center;
   gap: 20px;
   padding: clamp(24px, 5vw, 54px);
-  background: var(--hero-bg);
+  background: var(--hero-gradient, var(--hero-bg));
   color: var(--hero-ink);
 }
 .day-count { display: grid; justify-items: start; gap: 8px; }
@@ -176,12 +188,14 @@
 .clock small, #clock-detail { color: var(--hero-ink); font-size: .81rem; }
 #clock-detail { overflow-wrap: anywhere; }
 .today-card { min-height: 170px; padding: 18px; }
-.today-card:nth-child(2) { background: var(--soft); }
+.today-card:first-child { background: var(--mood-surface, var(--surface)); }
+.today-card:nth-child(2) { background: var(--question-surface, var(--soft)); }
+.today-card:nth-child(3) { background: var(--idea-surface, var(--surface)); }
 .daily-question { border-inline-start: 0; padding-inline-start: 0; font: 500 1.24rem/1.42 Georgia,serif; }
 .moods button { min-width: 48px; }
 .today-actions button { padding-inline: 10px; }
 #idea-status:empty { display: none; }
-.lock-screen { background: var(--hero-bg); }
+.lock-screen { background: var(--hero-gradient, var(--hero-bg)); }
 .lock-card { border-radius: 19px; }
 .lock-heart { border-radius: 16px; }
 .demo-banner { background: var(--surface); }

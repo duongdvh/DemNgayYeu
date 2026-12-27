@@ -21,7 +21,7 @@ Bản mẫu dùng chung giao diện với nhật ký. Thay đổi trong bản m�
 | Nhật ký | Thêm, sửa hoặc xóa ảnh kỷ niệm. Ảnh có thể dùng đường dẫn hoặc tệp PNG, JPEG, WebP, GIF tối đa 700 KB mỗi ảnh. |
 | Hoạt động cặp đôi | Dùng vòng quay ăn gì, đi đâu, lọ sao, ôm SOS, voucher, checklist, thư tay và viên nang thời gian. |
 | Trò chơi và chia sẻ | Chơi bắt tim, lật hình, đo ăn ý, tải Story PNG 9:16 hoặc sao chép liên kết. |
-| Nhạc và giao diện | Chọn một trong bốn bảng màu Xanh rêu, Xanh biển, Đêm và Hoàng hôn. Phát nhạc từ danh sách dự án hoặc chọn tệp âm thanh trên máy. |
+| Nhạc và giao diện | Chọn một trong bốn bảng màu Pastel, Xanh biển, Đêm và Hoàng hôn. Phát nhạc từ danh sách dự án hoặc chọn tệp âm thanh trên máy. |
 | Sao lưu | Xuất và khôi phục JSON cho tâm trạng hôm nay, kỷ niệm, kế hoạch, voucher, lượt tim, vòng quay, điểm bắt tim và giao diện. |
 
 ## Chạy trên máy
@@ -46,7 +46,7 @@ Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hi�
 | --- | --- |
 | `title`, `startDate` | Tên web và thời điểm bắt đầu, ví dụ `2026-01-01T00:00:00+07:00`. |
 | `boy`, `girl` | Nhãn hiển thị của hai người. |
-| `defaultTheme` | `dreamy` (Xanh rêu), `skyblue` (Xanh biển), `galaxy` (Đêm) hoặc `sunset` (Hoàng hôn). |
+| `defaultTheme` | `dreamy` (Pastel), `skyblue` (Xanh biển), `galaxy` (Đêm) hoặc `sunset` (Hoàng hôn). |
 | `passcode`, `allowQuickOpen` | Mật mã và nút mở nhanh của màn hình chào. |
 | `texts`, `loveQuotes`, `wishStars` | Lời chào, lời nhắn và điều ước. Có thể chèn `{{boy}}`, `{{girl}}` và `{{date}}`. |
 | `coupons`, `bucketList`, `wheelOptions` | Voucher, kế hoạch ban đầu và lựa chọn của vòng quay. |
