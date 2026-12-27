@@ -18,6 +18,7 @@ Bản mẫu dùng chung giao diện với nhật ký. Thay đổi trong bản m�
 | --- | --- |
 | Chuyện hôm nay | Chọn tâm trạng bằng emoji, đọc câu hỏi đổi theo ngày Việt Nam và lưu ý tưởng hẹn hò vào kế hoạch. |
 | Thời gian bên nhau | Xem số ngày, giờ, phút, giây và tiến độ đến các cột mốc. Ngày kỷ niệm hằng năm theo giờ Việt Nam. Nếu bắt đầu ngày 29/2, năm không nhuận dùng 28/2. |
+| Ảnh đại diện | Bấm **Đổi ảnh** của Người 1 hoặc Người 2 rồi chọn JPG, PNG, WebP hoặc GIF tối đa 12 MB. Ảnh được thu nhỏ, lưu trên trình duyệt và có thể đổi về hình minh họa mặc định. |
 | Nhật ký | Thêm, sửa hoặc xóa ảnh kỷ niệm. Hai ảnh minh họa có giấy phép CC0 được hiển thị riêng bên dưới. Ảnh có thể dùng đường dẫn hoặc tệp PNG, JPEG, WebP, GIF tối đa 700 KB mỗi ảnh. |
 | Hoạt động cặp đôi | Dùng vòng quay ăn gì, đi đâu, lọ sao, ôm SOS, voucher, checklist, thư tay và viên nang thời gian. |
 | Trò chơi và chia sẻ | Chơi bắt tim, lật hình, đo ăn ý, tải ảnh Story PNG 9:16 hoặc sao chép liên kết. Nút thả tim có hiệu ứng nhẹ và tôn trọng cài đặt giảm chuyển động. |
@@ -68,7 +69,7 @@ Danh sách tự tạo nằm ở `music/playlist.json`. Có thể dùng `LOVE_CON
 ### Sao lưu, khôi phục và quyền riêng tư
 
 - Ở cuối nhật ký, chọn **Tải bản sao lưu**. Chuyển sang trình duyệt mới, mở **Chọn bản sao lưu** và xác nhận.
-- Khôi phục thay thế dữ liệu cục bộ hiện tại. Bản sao lưu có thể chứa ảnh hoặc đường dẫn ảnh nên hãy lưu riêng, tránh đưa lên repo công khai. Nhạc đã chọn, tệp ảnh của dự án và cấu hình trong `app.js` không nằm trong bản sao lưu.
+- Khôi phục thay thế dữ liệu cục bộ hiện tại. Bản sao lưu có thể chứa ảnh hoặc đường dẫn ảnh nên hãy lưu riêng, tránh đưa lên repo công khai. Ảnh đại diện đã đổi chỉ lưu trên trình duyệt và không nằm trong bản sao lưu. Nhạc đã chọn, tệp ảnh của dự án và cấu hình trong `app.js` cũng không được xuất.
 - Nhật ký lưu thay đổi bằng `localStorage` theo địa chỉ trang web và trình duyệt. Dữ liệu không tự đồng bộ giữa hai thiết bị.
 - Màn hình mật mã chỉ để trang trí. Trang GitHub Pages công khai, nên mọi người có thể đọc cấu hình và tài nguyên đã được đưa lên repo.
 

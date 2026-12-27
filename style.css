@@ -296,3 +296,44 @@
   display: block;
 }
 .memory-examples figcaption { padding: 9px 11px; font-size: .88rem; }
+
+/* Local avatar controls and a pastel heart beneath the couple name. */
+.couple-portraits .avatar-trigger {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 3px 5px 1px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  font-size: .73rem;
+  line-height: 1.25;
+}
+.couple-portraits .avatar-trigger:hover { background: var(--soft); }
+.couple-portraits .avatar-trigger img { display: block; }
+.couple-heart {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 7px;
+  width: 100px;
+  color: var(--accent);
+}
+.couple-heart::before, .couple-heart::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.couple-heart span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: .9rem;
+}
+.avatar-form label { font-weight: 650; }
+.avatar-actions { display: flex; flex-wrap: wrap; gap: 8px; }

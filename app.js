@@ -69,6 +69,117 @@ function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTime
 function showDialog(title,content){$('dialog-title').textContent=tpl(title);const body=$('dialog-body');body.replaceChildren();if(typeof content==='string')body.textContent=tpl(content);else body.append(content);if(!$('dialog').open)$('dialog').showModal();}
 function safeImage(src){if(!src)return null;try{const url=new URL(src,document.baseURI);if(!['http:','https:','file:','data:','blob:'].includes(url.protocol))return null;if(url.protocol==='data:'&&!/^data:image\/(png|jpeg|webp|gif);base64,/i.test(src))return null;return url.href;}catch{return null;}}
 function photo(container,src,fallback){const url=safeImage(src);if(!url){container.textContent=fallback;return;}const img=el('img');img.alt='';img.loading='lazy';img.addEventListener('error',()=>{container.replaceChildren();container.textContent=fallback;},{once:true});img.src=url;container.append(img);}
+const avatarMimeTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const avatarMaxBytes = 12 * 1024 * 1024;
+const avatarSize = 320;
+
+function avatarData(key) {
+  const source = get(key, null);
+  const embeddedImage = /^data:image\/(webp|png|jpeg);base64,/i;
+  return typeof source === 'string' && embeddedImage.test(source) ? source : null;
+}
+
+async function prepareAvatar(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = url;
+    });
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    if (!side) throw new Error('Ảnh trống');
+    const canvas = document.createElement('canvas');
+    const size = Math.min(side, avatarSize);
+    canvas.width = canvas.height = size;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2,
+      side, side, 0, 0, size, size);
+    return canvas.toDataURL('image/webp', .84);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function openAvatarEditor({key, name, portrait, original}) {
+  const form = el('form', 'avatar-form');
+  const title = `Đổi ảnh đại diện ${name}`;
+  const hint = el('p', 'muted small', demoMode
+    ? 'Bản mẫu chỉ giữ ảnh đến khi bạn tải lại trang.'
+    : 'Ảnh chỉ lưu trong trình duyệt này. Trang web không tải ảnh lên mạng.');
+  const label = el('label', '', 'Chọn ảnh JPG, PNG, WebP hoặc GIF');
+  const file = el('input');
+  file.type = 'file';
+  file.accept = avatarMimeTypes.join(',');
+  file.required = true;
+  file.id = 'avatar-file';
+  label.htmlFor = file.id;
+  const status = el('p', 'muted small');
+  status.setAttribute('role', 'status');
+  const save = el('button', 'primary', 'Lưu ảnh đại diện');
+  save.type = 'submit';
+  const actions = el('div', 'avatar-actions');
+  actions.append(save);
+  const reset = btn('Dùng lại ảnh minh họa', () => {
+    if (!set(key, null)) {
+      status.textContent = 'Trình duyệt không cho phép lưu thay đổi.';
+      return;
+    }
+    portrait.src = original;
+    $('dialog').close();
+    toast('Đã dùng lại ảnh minh họa.');
+  });
+  if (avatarData(key)) actions.append(reset);
+
+  form.append(hint, label, file, actions, status);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const selected = file.files[0];
+    if (!selected || !avatarMimeTypes.includes(selected.type)) {
+      status.textContent = 'Hãy chọn ảnh JPG, PNG, WebP hoặc GIF.';
+      return;
+    }
+    if (selected.size > avatarMaxBytes) {
+      status.textContent = 'Hãy chọn ảnh không lớn hơn 12 MB.';
+      return;
+    }
+    save.disabled = reset.disabled = file.disabled = true;
+    status.textContent = 'Đang xử lý ảnh…';
+    try {
+      const source = await prepareAvatar(selected);
+      if (!form.isConnected || !$('dialog').open) return;
+      if (!set(key, source)) {
+        status.textContent = 'Không lưu được ảnh. Bộ nhớ trình duyệt có thể đã đầy.';
+        return;
+      }
+      portrait.src = source;
+      $('dialog').close();
+      toast('Đã lưu ảnh đại diện.');
+    } catch {
+      status.textContent = 'Không đọc được ảnh. Hãy chọn một tệp ảnh khác.';
+    } finally {
+      save.disabled = reset.disabled = file.disabled = false;
+    }
+  };
+  showDialog(title, form);
+}
+
+function setupAvatars() {
+  for (const trigger of document.querySelectorAll('[data-avatar]')) {
+    const person = trigger.dataset.avatar;
+    const name = LOVE_CONFIG[person].name;
+    const key = `avatar-${person}`;
+    const portrait = trigger.querySelector('img');
+    const original = portrait.getAttribute('src');
+    trigger.setAttribute('aria-label', `Đổi ảnh đại diện ${name}`);
+    portrait.addEventListener('error', () => {
+      if (portrait.getAttribute('src') !== original) portrait.src = original;
+    });
+    portrait.src = avatarData(key) || original;
+    trigger.onclick = () => openAvatarEditor({key, name, portrait, original});
+  }
+}
 function elapsedDays(){return validDate?Math.max(0,Math.floor((Date.now()-date.getTime())/DAY)):0;}
 function tick(){const total=validDate?Math.max(0,Math.floor((Date.now()-date.getTime())/1000)):0;const days=Math.floor(total/86400);$('days').textContent=days.toLocaleString('vi-VN');$('hours').textContent=pad(Math.floor(total/3600)%24);$('minutes').textContent=pad(Math.floor(total/60)%60);$('seconds').textContent=pad(total%60);$('clock-detail').textContent=validDate?(Date.now()<date.getTime()?'Ngày bắt đầu đang ở tương lai.':`${Math.floor(days/7).toLocaleString('vi-VN')} tuần · ${Math.floor(total/3600).toLocaleString('vi-VN')} giờ · ${Math.floor(total/60).toLocaleString('vi-VN')} phút`):'Hãy kiểm tra LOVE_CONFIG.startDate.';renderMilestones();renderAnniversary();renderToday();}
 function applyTheme(theme){const themes=['dreamy','skyblue','galaxy','sunset'];const current=themes.includes(theme)?theme:'dreamy';document.documentElement.dataset.theme=current;$('theme').value=current;set('theme',current);}
@@ -381,6 +492,7 @@ function setupToday() {
 }
 
 setupToday();
+setupAvatars();
 init();
 if (demoMode) {
   $('demo-banner').hidden = false;
