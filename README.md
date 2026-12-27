@@ -59,6 +59,117 @@ Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hi�
 
 Đưa ảnh công khai vào `img/` rồi dùng đường dẫn tương đối, ví dụ `img/anh-ky-niem.jpg`. Câu hỏi trong ngày và gợi ý hẹn hò nằm trong `dailyQuestions` và `dateIdeas` của `app.js`. Một số danh sách có thể ưu tiên những thay đổi đã lưu trên trình duyệt.
 
+### Bản đồ chỉnh sửa nhanh
+
+> Các số dòng bên dưới được đối chiếu với phiên bản hiện tại và có thể thay đổi khi dự án cập nhật. Cách tìm theo tên biến ổn định hơn số dòng. Bảng này mô tả **giá trị mặc định của dự án**, không tự thay thế dữ liệu đã lưu trên máy người dùng.
+
+**Cách tìm nhanh:** mở [app.js](app.js) trên GitHub, dùng tìm kiếm trong trang (`Ctrl+F` trên Windows/Linux, `⌘+F` trên macOS) và tìm đúng tên trong cột bên dưới. Trên điện thoại, dùng **Tìm trong trang / Find in page** trong menu trình duyệt. Trong VS Code, mở tệp rồi dùng `Ctrl+F`; `Ctrl+G` (`⌃G` trên macOS) giúp đi đến số dòng. Trong trang xem mã GitHub, bấm số dòng để tạo liên kết đến dòng đó.
+
+| Muốn thay đổi | Tệp và chỗ tìm nhanh | Gợi ý chỉnh |
+| --- | --- | --- |
+| Tên web, ngày yêu, tên hai người | [`app.js` dòng 6–12](app.js#L6-L12): `title:`, `startDate:`, `boy:`, `girl:` | Đổi chữ trong dấu nháy; giữ cấu trúc và dấu phẩy. |
+| Nút mở nhanh, màu mặc định | [`app.js` dòng 9–10](app.js#L9-L10): `allowQuickOpen:`, `defaultTheme:` | Đặt `true` / `false`; chọn một trong bốn mã màu ở bảng trên. |
+| Lời chào, chân trang | [`app.js` dòng 13–17](app.js#L13-L17): `texts:` | Sửa các chuỗi `lockLabel`, `lockHint`, `heroLabel`, `wishHint`, `hugHint`, `footer`. |
+| Nhạc tự phát, lặp, danh sách | [`app.js` dòng 18–20](app.js#L18-L20): `music:` | Chỉnh `autoplay`, `loop`, `shuffle`, `volume`, `files`; xem mục Nhạc bên dưới. |
+| Lời nhắn và sao điều ước | [`app.js` dòng 21–22](app.js#L21-L22): `loveQuotes:`, `wishStars:` | Thêm hoặc sửa các câu trong mảng, cách nhau bằng dấu phẩy. |
+| Voucher, kế hoạch, vòng quay | [`app.js` dòng 23–30](app.js#L23-L30): `coupons:`, `bucketList:`, `wheelOptions:` | Đặt `id` voucher khác nhau; danh sách vòng quay gồm `food` và `place`. |
+| Ảnh kỷ niệm mặc định | [`app.js` dòng 31–34](app.js#L31-L34): `polaroids:` | Sửa `caption`, `date`, `img`, `emoji`; đặt ảnh công khai trong `img/`. |
+| Thư, cột mốc, trò chơi | [`app.js` dòng 35–41](app.js#L35-L41): `letters:`, `milestones:`, `quiz:` | `days` là số ngày kể từ ngày bắt đầu; `body` là nội dung thư. |
+| Câu hỏi và gợi ý hẹn hò hôm nay | [`app.js` dòng 446–462](app.js#L446-L462): `dailyQuestions`, `dateIdeas` | Sửa hoặc thêm câu trong từng mảng. Hai mục này nằm **ngoài** `LOVE_CONFIG`. |
+| Ảnh đại diện minh họa mặc định | [`index.html` dòng 44–49](index.html#L44-L49): `data-avatar="boy"`, `data-avatar="girl"` | Đổi `src` của thẻ `img` tương ứng. Ảnh do người dùng đổi trên trang được lưu riêng trong trình duyệt. |
+| Màu, khoảng cách, hiệu ứng | [`style.css`](style.css): tìm `:root`, `[data-theme=skyblue]`, `prefers-reduced-motion` | Điều chỉnh biến màu hoặc quy tắc CSS. Sau khi sửa, kiểm tra cả bốn theme và điện thoại. |
+| Cấu trúc, tiêu đề cố định và vị trí nút | [`index.html`](index.html): tìm `id="today"`, `id="music"`, `id="games"` | Sửa HTML tương ứng; không tự ý xóa hoặc đổi `id` vì JavaScript đang sử dụng. |
+
+**Lưu ý khi sửa mã:** giữ dấu nháy, dấu phẩy giữa các mục và cặp ngoặc `[]` / `{}`. Trong chuỗi dùng dấu nháy đơn, dấu nháy đơn bên trong cần viết `\\'`. Với thư, dùng `\\n` để xuống dòng. Sửa từng mục, lưu rồi kiểm tra trước khi sửa tiếp.
+
+### Ví dụ chỉnh nhanh trong app.js
+
+Các đoạn sau là **ví dụ thay thế các dòng tương ứng**, không phải nội dung cần dán nguyên vào cuối tệp.
+
+**1. Tên, ngày bắt đầu, theme và mở nhanh** — tìm `const LOVE_CONFIG`:
+
+```js
+title: 'Nhật ký của chúng mình',
+startDate: '2026-01-01T00:00:00+07:00',
+allowQuickOpen: true,
+defaultTheme: 'dreamy',
+boy: { name: 'Bạn Nam' },
+girl: { name: 'Bạn Nữ' },
+```
+
+Thay ngày giờ theo định dạng `YYYY-MM-DDTHH:mm:ss+07:00`. Ngày hiển thị và mật mã DDMM theo giờ Việt Nam. Khi đã từng bấm **Chỉnh tên và ngày bắt đầu** trên thiết bị, dữ liệu lưu trên thiết bị sẽ được ưu tiên hơn các dòng mặc định này. Chế độ `?demo=1` có ngày mẫu riêng và không dùng để kiểm tra ngày mặc định vừa sửa.
+
+**2. Lời nhắn và danh sách** — tìm `loveQuotes:` hoặc `wishStars:`:
+
+```js
+loveQuotes: [
+  'Cảm ơn {{girl}} đã luôn bên {{boy}}. 💕',
+  'Mỗi ngày bên nhau là một kỷ niệm.',
+],
+```
+
+Các mẫu `{{boy}}`, `{{girl}}`, `{{date}}` được thay bằng tên và ngày hiện tại ở những phần sử dụng bộ thay thế văn bản. Để thêm kế hoạch mặc định, tìm `bucketList:` và thêm một chuỗi vào mảng. Để sửa vòng quay, tìm `wheelOptions:` và sửa mảng `food` hoặc `place`.
+
+**3. Ảnh kỷ niệm** — đặt tệp vào `img/`, rồi sửa một mục trong `polaroids:`:
+
+```js
+{ caption: 'Ngày đi biển', date: '01/01/2026', img: 'img/di-bien.jpg', emoji: '🌊' },
+```
+
+Tên đường dẫn phân biệt chữ hoa/chữ thường trên GitHub Pages. Ảnh riêng tư không nên đưa vào repo public; có thể thêm ảnh trên chính trang và lưu cục bộ thay thế. Ảnh đại diện mặc định là phần riêng trong `index.html`; không có trường `boy.avatar` hoặc `girl.avatar` trong cấu hình hiện tại.
+
+**4. Thư và cột mốc** — tìm `letters:` và `milestones:`:
+
+```js
+// Một mục thư mới trong mảng letters:
+{ icon: '💌', title: 'Gửi người thương', days: 30, body: 'Chúc mừng 30 ngày!\\n\\nCảm ơn vì đã bên nhau.' },
+
+// Một mục mới trong mảng milestones:
+{ days: 30, icon: '🌷', title: '30 ngày' },
+```
+
+Các mục này phải được đặt **bên trong** mảng tương ứng. Thư có `days: 30` mở theo mốc 30 ngày đã tính; ví dụ này không tự thêm cơ chế bảo mật.
+
+**5. Nhạc** — tìm `music:` và thay đúng một thuộc tính cấu hình:
+
+```js
+music: {
+  autoplay: true,
+  loop: true,
+  shuffle: false,
+  volume: 70,
+  files: ['bai-01.mp3', 'bai-02.mp3'],
+},
+```
+
+Ví dụ trên tương ứng với `music/bai-01.mp3` và `music/bai-02.mp3`. Một `music/playlist.json` **có danh sách không rỗng** được ưu tiên hơn `files`; workflow GitHub Actions tạo danh sách này khi triển khai. Xem mục Nhạc để cập nhật đúng cách. Trình duyệt có thể yêu cầu người dùng chạm **Phát** trước khi có âm thanh.
+
+### Cập nhật trực tiếp trên GitHub bằng điện thoại hoặc máy tính
+
+1. Mở [app.js](app.js), tìm mục cần đổi theo bảng; bấm biểu tượng **bút chì / Edit this file**. Đăng nhập GitHub nếu cần. Với ảnh mặc định, sửa `index.html`; với màu và hiệu ứng, sửa `style.css`.
+2. Sửa nội dung, kiểm tra lại dấu nháy và dấu phẩy. Bấm **Commit changes…**, ghi mô tả ngắn rồi xác nhận commit vào `main` nếu bạn có quyền.
+3. Để thêm ảnh/nhạc, mở thư mục `img/` hoặc `music/` → **Add file → Upload files** → chọn tệp → commit. Chỉ tải lên nội dung bạn được phép công khai.
+4. Vào tab **Actions**, chờ workflow **Deploy DemNgayYeu to GitHub Pages** hoàn thành; sau đó mở lại website. Nếu giao diện GitHub trên điện thoại ẩn biểu tượng sửa, mở menu trình duyệt và chọn **Trang web cho máy tính / Desktop site**.
+
+Nếu làm trên máy tính, chạy `node scripts/check.mjs` sau khi sửa. Lệnh cần Node.js; bước chạy website bằng Python ở phần trên không bắt buộc cài Node.js.
+
+### Vì sao đã sửa mà chưa thấy thay đổi?
+
+- **Tên, ngày, ảnh đại diện hoặc theme:** dữ liệu được chỉnh trên trang trước đó được lưu theo trình duyệt và có thể ưu tiên hơn mặc định trong mã. Có thể dùng nút chỉnh trực tiếp trên website hoặc thử cửa sổ riêng tư / trình duyệt khác.
+- **Kế hoạch, voucher, ảnh kỷ niệm, vòng quay:** những mục đã thao tác có thể đã có bản lưu cục bộ, nên thay đổi giá trị mặc định không tự ghi đè bản đó. Sao lưu trước khi xóa dữ liệu trang. Xóa dữ liệu trang sẽ ảnh hưởng các mục đã lưu tại địa chỉ đó.
+- **Bản demo:** `?demo=1` sử dụng dữ liệu mẫu, bao gồm ngày riêng, và xóa thay đổi khi tải lại. Thử đường dẫn không có `?demo=1` để xem nhật ký thông thường.
+- **Ảnh hoặc nhạc không hiện:** kiểm tra đường dẫn tương đối, tên tệp và chữ hoa/chữ thường. Nhạc trong manifest không rỗng sẽ được ưu tiên hơn mảng `files`.
+- **Trang chưa cập nhật:** kiểm tra job Pages trong Actions đã thành công; tải lại hoặc xóa cache sau khi sao lưu dữ liệu cần thiết. Nếu có lỗi cú pháp, kiểm tra dấu nháy, dấu phẩy và chạy `node scripts/check.mjs`.
+
+### Gợi ý cho bản cập nhật tiếp theo
+
+Các mục dưới đây là **đề xuất, chưa được triển khai**:
+
+- Thêm trang cài đặt chung để sửa lời nhắn, cột mốc và danh sách mà không cần mở mã nguồn.
+- Cho xem trước thay đổi và tùy chọn khôi phục từng mục về mặc định, tránh xóa toàn bộ dữ liệu cục bộ.
+- Hỗ trợ sao lưu có lựa chọn từng nhóm dữ liệu và giải thích rõ dữ liệu nào sẽ được thay thế khi khôi phục.
+- Bổ sung kiểm thử tự động cho cấu hình, tải nhạc và quy trình sao lưu trên màn hình điện thoại.
+
 ### Nhạc
 
 Dùng **Chọn MP3** hoặc **Chọn thư mục** nếu chỉ muốn nghe nhạc trên thiết bị hiện tại. Tệp do bạn chọn không được tải lên. Khi thêm hoặc thay đổi tệp bạn có quyền phân phối trong `music/`, hãy tạo lại danh sách nhạc:
