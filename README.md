@@ -23,7 +23,8 @@ Bản mẫu dùng chung giao diện với nhật ký. Thay đổi trong bản m�
 | Hoạt động cặp đôi | Dùng vòng quay ăn gì, đi đâu, lọ sao, ôm SOS, voucher, checklist, thư tay và viên nang thời gian. |
 | Trò chơi và chia sẻ | Chơi bắt tim, lật hình, đo ăn ý, tải ảnh Story PNG 9:16 hoặc sao chép liên kết. Nút thả tim có hiệu ứng nhẹ và tôn trọng cài đặt giảm chuyển động. |
 | Nhạc và giao diện | Chọn một trong bốn bảng màu Pastel, Xanh biển, Đêm và Hoàng hôn. Phát nhạc từ danh sách dự án hoặc chọn tệp âm thanh trên máy. |
-| Sao lưu | Xuất và khôi phục JSON cho tên, ngày bắt đầu, ảnh đại diện, tâm trạng, kỷ niệm, kế hoạch, voucher, lượt tim, vòng quay, điểm bắt tim và giao diện. |
+| Cài đặt nội dung | Sửa lời nhắn, kế hoạch và cột mốc ngay trên trang; xem trước và đưa riêng từng mục về giá trị mặc định trước khi lưu. |
+| Sao lưu | Chọn nhóm dữ liệu để xuất hoặc khôi phục JSON; nhóm không chọn được giữ nguyên. Tương thích bản sao lưu phiên bản 1 và 2. |
 
 ## Chạy trên máy
 
@@ -42,6 +43,8 @@ python -m http.server 8080
 ## Tùy chỉnh nhật ký
 
 Bấm **Chỉnh tên và ngày bắt đầu** trên trang để lưu thông tin trên trình duyệt. Ngày được tính từ 00:00 theo giờ Việt Nam. Thông tin này được đưa vào bản sao lưu JSON.
+
+Để chỉnh lời nhắn, kế hoạch hoặc cột mốc mà không sửa mã, kéo xuống **Cài đặt nội dung → Mở cài đặt nội dung**. Nhập mỗi mục trên một dòng; cột mốc theo mẫu `100 | 100 ngày | 🌱`. Xem phần **Xem trước**, rồi bấm **Lưu thay đổi**. Nút **Khôi phục mục này về mặc định** chỉ thay nội dung của mục đó trong bản nháp; cần bấm Lưu để áp dụng. Đóng hộp thoại sẽ bỏ các thay đổi chưa lưu. Kế hoạch giữ trạng thái hoàn thành khi nội dung trùng với mục trước đó. Cài đặt được lưu trong trình duyệt, không thay đổi mã GitHub và không hiện trong chế độ demo.
 
 
 Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hiển thị **Người 1** và **Người 2**. Mật mã trang trí gồm ngày và tháng bắt đầu yêu theo định dạng DDMM. Ví dụ, ngày 14/02 dùng mã 1402. Mã tự thay đổi khi bạn đổi ngày bắt đầu trên cùng trình duyệt. Nút mở nhanh đang bật.
@@ -75,7 +78,7 @@ Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hi�
 | Voucher, kế hoạch, vòng quay | [`app.js` dòng 23–30](app.js#L23-L30): `coupons:`, `bucketList:`, `wheelOptions:` | Đặt `id` voucher khác nhau; danh sách vòng quay gồm `food` và `place`. |
 | Ảnh kỷ niệm mặc định | [`app.js` dòng 31–34](app.js#L31-L34): `polaroids:` | Sửa `caption`, `date`, `img`, `emoji`; đặt ảnh công khai trong `img/`. |
 | Thư, cột mốc, trò chơi | [`app.js` dòng 35–41](app.js#L35-L41): `letters:`, `milestones:`, `quiz:` | `days` là số ngày kể từ ngày bắt đầu; `body` là nội dung thư. |
-| Câu hỏi và gợi ý hẹn hò hôm nay | [`app.js` dòng 446–462](app.js#L446-L462): `dailyQuestions`, `dateIdeas` | Sửa hoặc thêm câu trong từng mảng. Hai mục này nằm **ngoài** `LOVE_CONFIG`. |
+| Câu hỏi và gợi ý hẹn hò hôm nay | [`app.js`](app.js): tìm `dailyQuestions`, `dateIdeas` | Sửa hoặc thêm câu trong từng mảng. Hai mục này nằm **ngoài** `LOVE_CONFIG`. |
 | Ảnh đại diện minh họa mặc định | [`index.html` dòng 44–49](index.html#L44-L49): `data-avatar="boy"`, `data-avatar="girl"` | Đổi `src` của thẻ `img` tương ứng. Ảnh do người dùng đổi trên trang được lưu riêng trong trình duyệt. |
 | Màu, khoảng cách, hiệu ứng | [`style.css`](style.css): tìm `:root`, `[data-theme=skyblue]`, `prefers-reduced-motion` | Điều chỉnh biến màu hoặc quy tắc CSS. Sau khi sửa, kiểm tra cả bốn theme và điện thoại. |
 | Cấu trúc, tiêu đề cố định và vị trí nút | [`index.html`](index.html): tìm `id="today"`, `id="music"`, `id="games"` | Sửa HTML tương ứng; không tự ý xóa hoặc đổi `id` vì JavaScript đang sử dụng. |
@@ -161,14 +164,55 @@ Nếu làm trên máy tính, chạy `node scripts/check.mjs` sau khi sửa. Lệ
 - **Ảnh hoặc nhạc không hiện:** kiểm tra đường dẫn tương đối, tên tệp và chữ hoa/chữ thường. Nhạc trong manifest không rỗng sẽ được ưu tiên hơn mảng `files`.
 - **Trang chưa cập nhật:** kiểm tra job Pages trong Actions đã thành công; tải lại hoặc xóa cache sau khi sao lưu dữ liệu cần thiết. Nếu có lỗi cú pháp, kiểm tra dấu nháy, dấu phẩy và chạy `node scripts/check.mjs`.
 
-### Gợi ý cho bản cập nhật tiếp theo
+### Tạo website riêng trực tiếp trên GitHub
 
-Các mục dưới đây là **đề xuất, chưa được triển khai**:
+Các hình dưới đây là **sơ đồ minh họa thao tác**, không phải ảnh chụp màn hình GitHub. Tên và vị trí nút có thể thay đổi giữa điện thoại và máy tính. Bạn cần có tài khoản GitHub và đăng nhập; trên điện thoại có thể bật **Trang web cho máy tính** nếu không thấy nút.
 
-- Thêm trang cài đặt chung để sửa lời nhắn, cột mốc và danh sách mà không cần mở mã nguồn.
-- Cho xem trước thay đổi và tùy chọn khôi phục từng mục về mặc định, tránh xóa toàn bộ dữ liệu cục bộ.
-- Hỗ trợ sao lưu có lựa chọn từng nhóm dữ liệu và giải thích rõ dữ liệu nào sẽ được thay thế khi khôi phục.
-- Bổ sung kiểm thử tự động cho cấu hình, tải nhạc và quy trình sao lưu trên màn hình điện thoại.
+**Bước 1 — Tạo bản sao về tài khoản của bạn**
+
+```mermaid
+flowchart LR
+  A["Mở repo DemNgayYeu"] --> B["Bấm Fork"] --> C["Chọn tài khoản và Create fork"]
+```
+
+Mở [repo gốc](https://github.com/duongdvh/DemNgayYeu), bấm **Fork**, chọn tài khoản của bạn và xác nhận **Create fork**. Nếu đã có bản fork, mở bản đó thay vì tạo thêm. Địa chỉ repo của bạn sẽ có dạng `https://github.com/TEN-BAN/DemNgayYeu`.
+
+**Bước 2 — Chỉnh tên và ngày mặc định**
+
+```mermaid
+flowchart LR
+  A["Mở app.js trong bản fork"] --> B["Edit this file"] --> C["Sửa LOVE_CONFIG"] --> D["Commit changes"]
+```
+
+Trong repo của bạn, chọn `app.js` → biểu tượng bút chì **Edit this file** → tìm `LOVE_CONFIG` và sửa theo ví dụ ở trên → **Commit changes…**. Các thông tin đưa vào repo public sẽ được mọi người xem được. Bạn cũng có thể giữ giá trị mẫu và chỉnh trên trình duyệt sau khi web chạy.
+
+**Bước 3 — Thêm ảnh hoặc nhạc nếu muốn**
+
+```mermaid
+flowchart LR
+  A["Mở thư mục img hoặc music"] --> B["Add file / Upload files"] --> C["Chọn tệp"] --> D["Commit changes"]
+```
+
+Chỉ tải lên ảnh và nhạc được phép công khai. Nếu dùng Actions, danh sách nhạc được tạo khi triển khai; `files` chỉ dùng khi manifest rỗng hoặc không tải được. Đổi đường dẫn ảnh kỷ niệm trong `polaroids` của `app.js`.
+
+**Bước 4 — Bật GitHub Pages**
+
+```mermaid
+flowchart LR
+  A["Settings"] --> B["Pages"] --> C["Build and deployment"] --> D["Source: GitHub Actions"]
+```
+
+Trong **Settings → Pages**, ở **Build and deployment → Source** chọn **GitHub Actions**. Workflow có sẵn trong repo. Trên một số bản fork, bạn cần vào **Actions** và bật workflow trước. Sau đó chọn workflow **Deploy DemNgayYeu to GitHub Pages → Run workflow → main → Run workflow**, hoặc commit một thay đổi lên `main`.
+
+**Bước 5 — Kiểm tra và mở website**
+
+```mermaid
+flowchart LR
+  A["Actions: chờ build và deploy"] --> B{"Thành công?"} -->|"Có"| C["Mở URL trong Settings / Pages"]
+  B -->|"Không"| D["Mở job lỗi và xem log"]
+```
+
+Vào **Actions** và chờ cả `build` lẫn `deploy` thành công. Mở địa chỉ trong **Settings → Pages**, thường có dạng `https://TEN-BAN.github.io/DemNgayYeu/`. Thay `TEN-BAN` bằng username của bạn. Nếu 404, kiểm tra nguồn Pages, workflow, tên repo, và chờ GitHub xuất bản; nếu job lỗi, mở job để đọc thông báo. Website public không phải nơi lưu bí mật.
 
 ### Nhạc
 
@@ -182,8 +226,8 @@ Danh sách tự tạo nằm ở `music/playlist.json`. Có thể dùng `LOVE_CON
 
 ### Sao lưu, khôi phục và quyền riêng tư
 
-- Ở cuối nhật ký, chọn **Tải bản sao lưu**. Chuyển sang trình duyệt mới, mở **Chọn bản sao lưu** và xác nhận.
-- Khôi phục thay thế dữ liệu cục bộ hiện tại. Bản sao lưu có thể chứa ảnh hoặc đường dẫn ảnh nên hãy lưu riêng, tránh đưa lên repo công khai. Ảnh đại diện và thông tin hai người được đưa vào bản sao lưu. Nhạc đã chọn, tệp ảnh của dự án và cấu hình trong `app.js` không được xuất.
+- Ở cuối nhật ký, chọn các nhóm muốn lưu rồi bấm **Tải bản sao lưu**. Để khôi phục, chọn nhóm muốn áp dụng, bấm **Chọn bản sao lưu**, đọc danh sách sẽ bị thay thế và xác nhận. Chỉ nhóm vừa chọn và có trong tệp được khôi phục; các nhóm khác giữ nguyên. Trong một nhóm được chọn, giá trị không có trong tệp sẽ trở về mặc định. Hãy xuất bản sao lưu hiện tại trước khi khôi phục.
+- Bản sao lưu phiên bản 3 ghi nhóm đã chọn và có thể chứa ảnh hoặc đường dẫn ảnh nên hãy lưu riêng, tránh đưa lên repo công khai. Có thể nhập bản phiên bản 1 hoặc 2. Nhạc đã chọn, tệp ảnh của dự án và cấu hình gốc trong `app.js` không được xuất. Nhóm lời nhắn và cột mốc tùy chỉnh chỉ có khi dùng phiên bản 3.
 - Nhật ký lưu thay đổi bằng `localStorage` theo địa chỉ trang web và trình duyệt. Dữ liệu không tự đồng bộ giữa hai thiết bị.
 - Màn hình mật mã chỉ để trang trí. Trang GitHub Pages công khai, nên mọi người có thể đọc cấu hình và tài nguyên đã được đưa lên repo.
 
@@ -199,8 +243,9 @@ Danh sách tự tạo nằm ở `music/playlist.json`. Có thể dùng `LOVE_CON
 
 ### Cập nhật
 
-- Bản cập nhật này bổ sung tên, ngày bắt đầu và ảnh đại diện vào bản sao lưu. Bản sao lưu cũ vẫn tương thích.
-- Các nút sao lưu dễ thao tác hơn trên màn hình nhỏ.
+- Bổ sung cài đặt nội dung, xem trước và khôi phục từng mục trong bản nháp.
+- Sao lưu phiên bản 3 hỗ trợ chọn nhóm để xuất và khôi phục, tiếp tục đọc bản cũ.
+- Workflow chạy thêm kiểm thử cấu hình, khôi phục, nội dung và danh sách nhạc.
 
 ### Hiệu ứng giao diện
 
@@ -210,9 +255,12 @@ Màn hình mở khóa có các biểu tượng chuyển động nhẹ. Khi dùng
 
 ```bash
 node scripts/check.mjs
+node scripts/test-customization.mjs
+node scripts/test-settings-ui.mjs
+node scripts/test-music.mjs
 ```
 
-Lệnh trên kiểm tra cú pháp JavaScript, ID HTML, tham chiếu phần tử và danh sách nhạc. Sau khi đổi giao diện hoặc tính năng, mở cả nhật ký và chế độ mẫu ở kích thước điện thoại để kiểm tra thao tác.
+Các kiểm thử trên chạy bằng Node.js, kiểm tra cú pháp, ID, cấu hình, luồng chỉnh nội dung mô phỏng, sao lưu/khôi phục và danh sách nhạc mô phỏng. Chúng không thay thế kiểm thử trình duyệt hoặc điện thoại thật. Sau khi đổi giao diện hoặc tính năng, mở cả nhật ký và chế độ mẫu ở kích thước điện thoại để kiểm tra thao tác.
 
 Repo có [workflow GitHub Pages](.github/workflows/pages.yml). Trong **Settings → Pages → Build and deployment**, chọn **GitHub Actions** để workflow tạo danh sách nhạc, kiểm tra mã và triển khai khi cập nhật `main`. Nếu dùng **Deploy from a branch**, chọn `main` và thư mục gốc, rồi commit `music/playlist.json` khi thay đổi nhạc.
 

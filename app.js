@@ -59,6 +59,23 @@ let dateText = validDate ? new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Ch
 const tpl = text => String(text ?? '').replace(/\{\{(boy|girl|date)\}\}/g,(_,key)=>({boy:LOVE_CONFIG.boy.name,girl:LOVE_CONFIG.girl.name,date:dateText}[key]));
 const get = (key, fallback) => {if(demoMode)return demoData.has(key)?structuredClone(demoData.get(key)):fallback;try{const v=localStorage.getItem('demngayyeu:'+key);return v===null?fallback:JSON.parse(v);}catch{return fallback;}};
 const set = (key, value) => {if(demoMode){demoData.set(key,structuredClone(value));return true;}try{localStorage.setItem('demngayyeu:'+key,JSON.stringify(value));return true;}catch{return false;}};
+const contentDefaults = {quotes:structuredClone(LOVE_CONFIG.loveQuotes), milestones:structuredClone(LOVE_CONFIG.milestones), plans:structuredClone(LOVE_CONFIG.bucketList)};
+function validContentSettings(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).every(key => ['quotes','milestones'].includes(key))
+    && Array.isArray(value.quotes) && value.quotes.length > 0 && value.quotes.length <= 50
+    && value.quotes.every(x => typeof x === 'string' && x.trim().length > 0 && x.length <= 300)
+    && Array.isArray(value.milestones) && value.milestones.length > 0 && value.milestones.length <= 50
+    && value.milestones.every(x => x && typeof x === 'object' && Number.isSafeInteger(x.days) && x.days > 0 && x.days <= 100000
+      && typeof x.title === 'string' && x.title.trim().length > 0 && x.title.length <= 100
+      && typeof x.icon === 'string' && x.icon.length > 0 && x.icon.length <= 20)
+    && new Set(value.milestones.map(x => x.days)).size === value.milestones.length;
+}
+const savedContent = get('content-settings', null);
+if (validContentSettings(savedContent)) {
+  LOVE_CONFIG.loveQuotes = structuredClone(savedContent.quotes);
+  LOVE_CONFIG.milestones = structuredClone(savedContent.milestones);
+}
 const savedCouple = get('couple', null);
 function applyCouple(value) {
   LOVE_CONFIG.boy.name = value.boy;
@@ -329,12 +346,21 @@ function renderAnniversary() {
 
 const legacyBackupKeys = ['theme', 'hearts', 'wheel', 'bucket', 'coupons', 'memories', 'catch-high', 'mood'];
 const backupKeys = [...legacyBackupKeys, 'couple', 'avatar-boy', 'avatar-girl'];
+const backupGroups = {
+  identity:{label:'Tên, ngày và ảnh đại diện', keys:['couple','avatar-boy','avatar-girl']},
+  memories:{label:'Kỷ niệm', keys:['memories']},
+  plans:{label:'Kế hoạch, voucher và vòng quay', keys:['bucket','coupons','wheel']},
+  content:{label:'Lời nhắn và cột mốc tùy chỉnh', keys:['content-settings']},
+  activity:{label:'Tâm trạng, lượt tim, trò chơi và giao diện', keys:['mood','hearts','catch-high','theme']}
+};
+const backupKeysV3 = [...backupKeys, 'content-settings'];
 const backupLimit = 16 * 1024 * 1024;
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isString = value => typeof value === 'string';
 const isCount = value => Number.isSafeInteger(value) && value >= 0;
 const stringList = value => Array.isArray(value) && value.every(isString);
 const backupValidators = {
+  'content-settings': validContentSettings,
   couple: value => isRecord(value) && typeof value.boy === 'string' && value.boy.trim().length > 0 && value.boy.length <= 40
     && typeof value.girl === 'string' && value.girl.trim().length > 0 && value.girl.length <= 40
     && typeof value.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.startDate)
@@ -359,16 +385,24 @@ const backupValidators = {
 
 function parseBackup(contents) {
   const backup = JSON.parse(contents);
-  if (!isRecord(backup) || backup.app !== 'DemNgayYeu' || ![1, 2].includes(backup.version)
+  if (!isRecord(backup) || backup.app !== 'DemNgayYeu' || ![1, 2, 3].includes(backup.version)
+      || (backup.version === 3 && (!Array.isArray(backup.groups) || !backup.groups.length
+        || new Set(backup.groups).size !== backup.groups.length
+        || !backup.groups.every(group => Object.hasOwn(backupGroups,group))))
       || !isRecord(backup.data) || !Object.entries(backup.data).every(([key, value]) =>
-        (backup.version === 1 ? legacyBackupKeys : backupKeys).includes(key) && backupValidators[key](value))) {
+        (backup.version === 1 ? legacyBackupKeys : backup.version === 2 ? backupKeys : backup.groups.flatMap(group=>backupGroups[group].keys)).includes(key)
+        && typeof backupValidators[key] === 'function' && backupValidators[key](value))) {
     throw new Error('Invalid backup');
   }
   return backup;
 }
 
-function restoreBackup(backup) {
-  const keys = backup.version === 1 ? legacyBackupKeys : backupKeys;
+function restoreBackup(backup, selectedGroups) {
+  const versionKeys = backup.version === 1 ? legacyBackupKeys : backup.version === 2 ? backupKeys : backupKeysV3;
+  const availableGroups = backup.version === 3 ? backup.groups : Object.keys(backupGroups);
+  const selected = selectedGroups.filter(group => availableGroups.includes(group) && Object.hasOwn(backupGroups,group));
+  const keys = selected.flatMap(group => backupGroups[group].keys).filter(key => versionKeys.includes(key));
+  if (!keys.length) return 'Hãy chọn ít nhất một nhóm có trong bản sao lưu.';
   const previous = keys.map(key => [key, localStorage.getItem('demngayyeu:' + key)]);
   const replace = entries => {
     for (const key of keys) localStorage.removeItem('demngayyeu:' + key);
@@ -377,7 +411,7 @@ function restoreBackup(backup) {
     }
   };
   try {
-    replace(Object.entries(backup.data).map(([key, value]) => [key, JSON.stringify(value)]));
+    replace(Object.entries(backup.data).filter(([key])=>keys.includes(key)).map(([key, value]) => [key, JSON.stringify(value)]));
   } catch {
     try { replace(previous); }
     catch { return 'Không thể hoàn tác đầy đủ. Hãy giữ tệp sao lưu để thử lại.'; }
@@ -388,14 +422,17 @@ function restoreBackup(backup) {
 
 function setupBackups() {
   const status = $('backup-status');
+  const selectedGroups = () => [...document.querySelectorAll('#backup-groups input:checked')].map(input=>input.value);
   $('export-backup').onclick = () => {
     try {
       const data = {};
-      for (const key of backupKeys) {
+      const groups = selectedGroups();
+      if (!groups.length) { status.textContent = 'Hãy chọn ít nhất một nhóm dữ liệu.'; return; }
+      for (const key of groups.flatMap(group=>backupGroups[group].keys)) {
         const value = localStorage.getItem('demngayyeu:' + key);
         if (value !== null) data[key] = JSON.parse(value);
       }
-      const contents = JSON.stringify({app:'DemNgayYeu', version:2, data});
+      const contents = JSON.stringify({app:'DemNgayYeu', version:3, groups, data});
       parseBackup(contents);
       if (new Blob([contents]).size > backupLimit) { status.textContent = 'Bản sao lưu vượt quá 16 MB.'; return; }
       const url = URL.createObjectURL(new Blob([contents], {type:'application/json'}));
@@ -421,10 +458,14 @@ function setupBackups() {
       status.textContent = 'Tệp sao lưu không hợp lệ hoặc vượt quá 16 MB.';
       return;
     }
+    const chosen = selectedGroups();
+    const available = data.version === 3 ? data.groups : Object.keys(backupGroups).filter(group => backupGroups[group].keys.some(key => (data.version === 1 ? legacyBackupKeys : backupKeys).includes(key)));
+    const selected = chosen.filter(group=>available.includes(group));
+    if (!selected.length) { status.textContent = 'Hãy chọn nhóm có trong bản sao lưu.'; return; }
     const content = el('div');
-    content.append(el('p', '', data.version === 1 ? 'Bản sao lưu cũ sẽ khôi phục nhật ký và giữ tên, ngày bắt đầu cùng ảnh đại diện hiện tại.' : 'Khôi phục sẽ thay thế dữ liệu nhật ký, tên, ngày bắt đầu và ảnh đại diện hiện có trên trình duyệt này.'),
+    content.append(el('p', '', 'Các nhóm sau sẽ được thay thế trên trình duyệt này: ' + selected.map(group=>backupGroups[group].label).join('; ') + '. Mục chưa được lưu trong bản sao lưu sẽ trở về mặc định. Những nhóm không chọn sẽ được giữ nguyên. Hãy sao lưu dữ liệu hiện tại trước khi tiếp tục.'),
       btn('Khôi phục dữ liệu', () => {
-        try { status.textContent = restoreBackup(data); }
+        try { status.textContent = restoreBackup(data, selected); }
         catch { status.textContent = 'Trình duyệt không cho phép lưu dữ liệu.'; }
         if (status.textContent) {
           showDialog('Không thể khôi phục', status.textContent);
@@ -574,6 +615,71 @@ function editCouple() {
   };
   showDialog('Chỉnh thông tin hai người', form);
 }
+
+function openContentSettings() {
+  const form = el('form', 'content-settings-form');
+  const intro = el('p','muted small','Mỗi dòng là một mục. Các thay đổi chỉ được áp dụng sau khi bấm Lưu.');
+  const status = el('p','muted small'); status.setAttribute('role','status');
+  const preview = el('div','settings-preview');
+  preview.setAttribute('aria-live','polite');
+  const fields = {};
+  const startingPlans = bucket.map(item=>item.text);
+  const definitions = [
+    {key:'quotes', label:'Lời nhắn (mỗi dòng một câu)', value:LOVE_CONFIG.loveQuotes.join('\n'), fallback:()=>contentDefaults.quotes.join('\n')},
+    {key:'plans', label:'Kế hoạch cùng nhau (mỗi dòng một mục)', value:startingPlans.join('\n'), fallback:()=>contentDefaults.plans.join('\n')},
+    {key:'milestones', label:'Cột mốc (số ngày | tên | biểu tượng)', value:LOVE_CONFIG.milestones.map(m=>`${m.days} | ${m.title} | ${m.icon}`).join('\n'), fallback:()=>contentDefaults.milestones.map(m=>`${m.days} | ${m.title} | ${m.icon}`).join('\n')}
+  ];
+  form.append(intro);
+  for (const entry of definitions) {
+    const group = el('div','settings-field');
+    const label = el('label','',entry.label);
+    const area = el('textarea'); area.rows=4; area.value=entry.value; area.maxLength=16000;
+    label.append(area); fields[entry.key]=area;
+    const reset = btn('Khôi phục mục này về mặc định',()=>{
+      area.value=entry.fallback();
+      updatePreview();
+      status.textContent='Đã đưa giá trị mặc định vào bản nháp. Bấm Lưu để áp dụng.';
+    },'ghost');
+    area.addEventListener('input',updatePreview);
+    group.append(label,reset); form.append(group);
+  }
+  function readDraft() {
+    const lines = value=>value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const quotes = lines(fields.quotes.value), plans = lines(fields.plans.value);
+    const milestones = lines(fields.milestones.value).map(line=>{
+      const parts=line.split('|').map(part=>part.trim());
+      return {days:parts.length===3 && /^\d+$/.test(parts[0]) ? Number(parts[0]) : NaN,title:parts[1]||'',icon:parts[2]||''};
+    });
+    if (!validContentSettings({quotes,milestones})) throw Error('Mỗi lời nhắn tối đa 300 ký tự; cột mốc phải có số ngày khác nhau, tên và biểu tượng, theo mẫu: 100 | 100 ngày | 🌱. Tối đa 50 mục mỗi nhóm.');
+    if (plans.length > 100 || plans.some(item=>item.length>100)) throw Error('Kế hoạch tối đa 100 mục, mỗi mục tối đa 100 ký tự.');
+    return {quotes,plans,milestones};
+  }
+  function updatePreview() {
+    try {
+      const draft=readDraft();
+      preview.replaceChildren(el('strong','','Xem trước'),el('p','',tpl(draft.quotes[0])),el('p','',`Kế hoạch: ${draft.plans.length} mục${draft.plans.length ? ' · '+draft.plans[0] : ''}`),el('p','',`Cột mốc: ${draft.milestones.map(m=>`${m.icon} ${m.title} (${m.days} ngày)`).join(' · ')}`));
+      status.textContent='';
+    } catch(error) { preview.replaceChildren(el('strong','','Xem trước'),el('p','muted small','Kiểm tra nội dung để xem trước.')); status.textContent=error.message; }
+  }
+  const save=el('button','primary','Lưu thay đổi'); save.type='submit';
+  form.append(preview,status,save);
+  form.onsubmit=event=>{
+    event.preventDefault();
+    let draft; try { draft=readDraft(); } catch(error) { status.textContent=error.message; return; }
+    const existing=new Map(bucket.map(item=>[item.text,item.done]));
+    const plansChanged=JSON.stringify(startingPlans)!==JSON.stringify(draft.plans);
+    const updates=[['content-settings',{quotes:draft.quotes,milestones:draft.milestones}]];
+    if(plansChanged) updates.push(['bucket',draft.plans.map(text=>({text,done:existing.get(text)||false}))]);
+    let previous;
+    try { previous=updates.map(([key])=>[key,localStorage.getItem('demngayyeu:'+key)]); }
+    catch { status.textContent='Trình duyệt không cho phép đọc dữ liệu để lưu an toàn.'; return; }
+    try { for(const [key,value] of updates) localStorage.setItem('demngayyeu:'+key,JSON.stringify(value)); }
+    catch { try { for(const [key,value] of previous) value===null?localStorage.removeItem('demngayyeu:'+key):localStorage.setItem('demngayyeu:'+key,value); } catch { status.textContent='Không lưu được và không thể khôi phục đầy đủ. Hãy giữ bản sao lưu của bạn.'; return; } status.textContent='Không lưu được. Thay đổi trước đó đã được giữ lại.'; return; }
+    location.reload();
+  };
+  updatePreview();
+  showDialog('Cài đặt nội dung',form);
+}
 function setupPointerEffects() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(pointer: fine)');
@@ -627,9 +733,11 @@ setupToday();
 setupAvatars();
 init();
 $('edit-couple').onclick = editCouple;
+$('open-settings').onclick = openContentSettings;
 if (demoMode) {
   $('demo-banner').hidden = false;
   $('backup-panel').hidden = true;
+  $('settings-panel').hidden = true;
   unlock();
   if (location.hash === '#today') $('today').scrollIntoView();
 } else {
