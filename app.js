@@ -6,7 +6,6 @@
 const LOVE_CONFIG = {
   title: 'Đếm ngày yêu',
   startDate: '2026-01-01T00:00:00+07:00',
-  passcode: '0101', // Mật mã trang trí, KHÔNG phải đăng nhập bảo mật.
   allowQuickOpen: true,
   defaultTheme: 'dreamy', // dreamy | skyblue | galaxy | sunset
   boy: { name: 'Người 1' },
@@ -227,6 +226,14 @@ function sendHeart() {
   });
   effects.append(burst);
 }
+function currentPasscode() {
+  if (!validDate) return '';
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit'
+  }).formatToParts(date);
+  return parts.find(part => part.type === 'day').value + parts.find(part => part.type === 'month').value;
+}
+
 function unlock(){if($('lock').hidden)return;$('lock').hidden=true;$('home').inert=false;document.querySelector('.topbar').inert=false;document.querySelector('.bottom-nav').inert=false;window.scrollTo({top:0});if(!demoMode)$('share').focus({preventScroll:true});if(LOVE_CONFIG.music.autoplay){wantAutoplay=true;if(tracks.length)playCurrent();}}
 // MUSIC: the manifest contains URL-safe relative file paths. Local File objects never upload anywhere.
 const audio=$('audio');let tracks=[],trackIndex=0,trackLoaded=-1,shuffle=Boolean(LOVE_CONFIG.music.shuffle),wantAutoplay=false,playToken=0,failCount=0,blobURLs=[];
@@ -280,7 +287,7 @@ function runCatch(){const root=$('game'),stats=el('p'),field=el('div','catch-fie
 function runMemory(){const root=$('game'),board=el('div','game-board'),stats=el('p','muted');let tries=0,matched=0,first=null,busy=false;const symbols=['🌷','💞','🫂','💌','🌙','🍰','🎀','⭐'];const deck=[...symbols,...symbols];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}const cards=deck.map((symbol,i)=>{const b=btn('?',()=>{if(busy||b.disabled||b===first?.button)return;b.textContent=symbol;if(!first){first={button:b,symbol};return;}tries++;if(first.symbol===symbol){first.button.disabled=true;b.disabled=true;matched++;first=null;update();}else{busy=true;const prev=first.button;first=null;gameTimeout=setTimeout(()=>{prev.textContent='?';b.textContent='?';busy=false;},650);update();}},'');b.setAttribute('aria-label',`Thẻ ${i+1}`);return b;});function update(){stats.textContent=matched===symbols.length?`Bạn đã tìm hết ${matched} cặp trong ${tries} lượt!`:`Lượt lật: ${tries} · ${matched}/${symbols.length} cặp`;};board.append(...cards);root.append(stats,board,btn('Chơi lại',()=>startGame('memory')));update();}
 function runQuiz(){const root=$('game');let i=0;function render(){root.replaceChildren();if(i>=LOVE_CONFIG.quiz.length){root.append(el('h3','','Đã hoàn thành!'),el('p','muted','Cùng chia sẻ câu trả lời của hai bạn nhé.'),btn('Chơi lại',()=>startGame('quiz'),'primary'));return;}root.append(el('p','muted',`Câu ${i+1}/${LOVE_CONFIG.quiz.length}`),el('h3','',LOVE_CONFIG.quiz[i]));const options=el('div','quiz-options');for(const name of [LOVE_CONFIG.boy.name,LOVE_CONFIG.girl.name,'Cả hai'])options.append(btn(name,()=>{toast(name+' 💕');i++;render();},'soft'));root.append(options);}render();}
 function downloadStory(){const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;const ctx=canvas.getContext('2d');const theme=getComputedStyle(document.documentElement);ctx.fillStyle=theme.getPropertyValue('--hero-bg').trim();ctx.fillRect(0,0,1080,1920);ctx.fillStyle=theme.getPropertyValue('--hero-ink').trim();ctx.textAlign='center';ctx.font='bold 76px sans-serif';ctx.fillText('♥',540,450);ctx.font='60px sans-serif';ctx.fillText(`${LOVE_CONFIG.boy.name}  &  ${LOVE_CONFIG.girl.name}`,540,640,980);ctx.font='bold 220px sans-serif';ctx.fillText(String(elapsedDays()),540,1020,980);ctx.font='48px sans-serif';ctx.fillText('NGÀY BÊN NHAU',540,1120);ctx.fillText(dateText,540,1400);canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='dem-ngay-yeu-story.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');}
-function init(){document.title=LOVE_CONFIG.title;document.querySelectorAll('[data-text]').forEach(node=>{node.textContent=tpl(node.dataset.text==='title'?LOVE_CONFIG.title:LOVE_CONFIG.texts[node.dataset.text]);});$('couple-name').textContent=`${LOVE_CONFIG.boy.name} & ${LOVE_CONFIG.girl.name}`;$('start-date').textContent=dateText;if(validDate)$('start-date').dateTime=date.toISOString();$('heart-count').textContent=String(hearts);$('heart').onclick=sendHeart;$('new-quote').onclick=updateQuote;updateQuote();applyTheme(get('theme',LOVE_CONFIG.defaultTheme));$('theme').onchange=e=>applyTheme(e.target.value);document.querySelector('.topbar').inert=true;document.querySelector('.bottom-nav').inert=true;$('quick-open').hidden=!LOVE_CONFIG.allowQuickOpen;$('quick-open').onclick=unlock;$('unlock-form').onsubmit=e=>{e.preventDefault();if($('passcode').value===String(LOVE_CONFIG.passcode))unlock();else $('lock-status').textContent='Mật mã không đúng.';};$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Đã sao chép liên kết.');}catch{showDialog('Liên kết chia sẻ',location.href.split('#')[0]);}};setupMusic();tick();setInterval(tick,1000);renderWheel();$('wheel-category').onchange=renderWheel;$('spin').onclick=spinWheel;$('wheel-add').onsubmit=e=>{e.preventDefault();if(spinning)return;const v=$('wheel-input').value.trim();if(!v)return;if(wheelList().length>=18)return toast('Tối đa 18 lựa chọn.');wheelList().push(v);set('wheel',wheelData);$('wheel-input').value='';renderWheel();};$('draw-wish').onclick=()=>{if(!LOVE_CONFIG.wishStars.length)return;wishIndex=(wishIndex+1)%LOVE_CONFIG.wishStars.length;$('wish').textContent=tpl(LOVE_CONFIG.wishStars[wishIndex]);};$('hug').onclick=()=>showDialog('Một chiếc ôm thật ấm áp',`🫂 ${LOVE_CONFIG.boy.name} và ${LOVE_CONFIG.girl.name} — hãy luôn dành cho nhau những cái ôm!`);renderBucket();$('bucket-form').onsubmit=e=>{e.preventDefault();const v=$('bucket-input').value.trim();if(!v)return;if(addPlan(v))$('bucket-input').value='';};renderCoupons();$('reset-coupons').onclick=()=>{used=[];set('coupons',used);renderCoupons();};renderMemories();$('add-memory').onclick=()=>editMemory(-1);document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));startGame('catch');$('story').onclick=downloadStory;document.addEventListener('visibilitychange',()=>{if(document.hidden&&gameKind==='catch'&&gameTimer)startGame('catch');});}
+function init(){document.title=LOVE_CONFIG.title;document.querySelectorAll('[data-text]').forEach(node=>{node.textContent=tpl(node.dataset.text==='title'?LOVE_CONFIG.title:LOVE_CONFIG.texts[node.dataset.text]);});$('couple-name').textContent=`${LOVE_CONFIG.boy.name} & ${LOVE_CONFIG.girl.name}`;$('start-date').textContent=dateText;if(validDate)$('start-date').dateTime=date.toISOString();$('heart-count').textContent=String(hearts);$('heart').onclick=sendHeart;$('new-quote').onclick=updateQuote;updateQuote();applyTheme(get('theme',LOVE_CONFIG.defaultTheme));$('theme').onchange=e=>applyTheme(e.target.value);document.querySelector('.topbar').inert=true;document.querySelector('.bottom-nav').inert=true;$('quick-open').hidden=!LOVE_CONFIG.allowQuickOpen;$('quick-open').onclick=unlock;$('unlock-form').onsubmit=e=>{e.preventDefault();if(currentPasscode() && $('passcode').value===currentPasscode())unlock();else $('lock-status').textContent='Mật mã không đúng.';};$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Đã sao chép liên kết.');}catch{showDialog('Liên kết chia sẻ',location.href.split('#')[0]);}};setupMusic();tick();setInterval(tick,1000);renderWheel();$('wheel-category').onchange=renderWheel;$('spin').onclick=spinWheel;$('wheel-add').onsubmit=e=>{e.preventDefault();if(spinning)return;const v=$('wheel-input').value.trim();if(!v)return;if(wheelList().length>=18)return toast('Tối đa 18 lựa chọn.');wheelList().push(v);set('wheel',wheelData);$('wheel-input').value='';renderWheel();};$('draw-wish').onclick=()=>{if(!LOVE_CONFIG.wishStars.length)return;wishIndex=(wishIndex+1)%LOVE_CONFIG.wishStars.length;$('wish').textContent=tpl(LOVE_CONFIG.wishStars[wishIndex]);};$('hug').onclick=()=>showDialog('Một chiếc ôm thật ấm áp',`🫂 ${LOVE_CONFIG.boy.name} và ${LOVE_CONFIG.girl.name} — hãy luôn dành cho nhau những cái ôm!`);renderBucket();$('bucket-form').onsubmit=e=>{e.preventDefault();const v=$('bucket-input').value.trim();if(!v)return;if(addPlan(v))$('bucket-input').value='';};renderCoupons();$('reset-coupons').onclick=()=>{used=[];set('coupons',used);renderCoupons();};renderMemories();$('add-memory').onclick=()=>editMemory(-1);document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));startGame('catch');$('story').onclick=downloadStory;document.addEventListener('visibilitychange',()=>{if(document.hidden&&gameKind==='catch'&&gameTimer)startGame('catch');});}
 function vietnamDay(timestamp) {
   return Math.floor((timestamp + VN_OFFSET) / DAY);
 }
@@ -567,6 +574,26 @@ function editCouple() {
   };
   showDialog('Chỉnh thông tin hai người', form);
 }
+function setupPointerEffects() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(pointer: fine)');
+  const layer = $('pointer-effects');
+  let previous = 0;
+  reduced.addEventListener('change', () => { if (reduced.matches) layer.replaceChildren(); });
+  document.addEventListener('pointermove', event => {
+    if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse'
+        || document.hidden || event.timeStamp - previous < 110 || layer.childElementCount >= 8) return;
+    previous = event.timeStamp;
+    const spark = el('span', 'pointer-spark', '♥');
+    spark.style.left = event.clientX + 'px';
+    spark.style.top = event.clientY + 'px';
+    spark.addEventListener('animationend', () => spark.remove(), {once:true});
+    spark.addEventListener('animationcancel', () => spark.remove(), {once:true});
+    layer.append(spark);
+  }, {passive:true});
+}
+
+setupPointerEffects();
 setupToday();
 setupAvatars();
 init();

@@ -44,14 +44,14 @@ python -m http.server 8080
 Bấm **Chỉnh tên và ngày bắt đầu** trên trang để lưu thông tin trên trình duyệt. Ngày được tính từ 00:00 theo giờ Việt Nam. Thông tin này được đưa vào bản sao lưu JSON.
 
 
-Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hiển thị **Người 1** và **Người 2**. Mật mã trang trí mặc định là `0101` và nút mở nhanh đang bật.
+Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hiển thị **Người 1** và **Người 2**. Mật mã trang trí gồm ngày và tháng bắt đầu yêu theo định dạng DDMM. Ví dụ, ngày 14/02 dùng mã 1402. Mã tự thay đổi khi bạn đổi ngày bắt đầu trên cùng trình duyệt. Nút mở nhanh đang bật.
 
 | Trường | Nội dung |
 | --- | --- |
 | `title`, `startDate` | Tên web và thời điểm bắt đầu, ví dụ `2026-01-01T00:00:00+07:00`. |
 | `boy`, `girl` | Nhãn hiển thị của hai người. |
 | `defaultTheme` | `dreamy` (Pastel), `skyblue` (Xanh biển), `galaxy` (Đêm) hoặc `sunset` (Hoàng hôn). |
-| `passcode`, `allowQuickOpen` | Mật mã và nút mở nhanh của màn hình chào. |
+| `allowQuickOpen` | Bật hoặc tắt nút mở nhanh của màn hình chào. Mật mã được lấy từ ngày bắt đầu. |
 | `texts`, `loveQuotes`, `wishStars` | Lời chào, lời nhắn và điều ước. Có thể chèn `{{boy}}`, `{{girl}}` và `{{date}}`. |
 | `coupons`, `bucketList`, `wheelOptions` | Voucher, kế hoạch ban đầu và lựa chọn của vòng quay. |
 | `polaroids`, `letters`, `milestones`, `quiz` | Ảnh mẫu, thư, cột mốc và câu hỏi trò chơi. |
@@ -90,6 +90,10 @@ Danh sách tự tạo nằm ở `music/playlist.json`. Có thể dùng `LOVE_CON
 
 - Bản cập nhật này bổ sung tên, ngày bắt đầu và ảnh đại diện vào bản sao lưu. Bản sao lưu cũ vẫn tương thích.
 - Các nút sao lưu dễ thao tác hơn trên màn hình nhỏ.
+
+### Hiệu ứng giao diện
+
+Màn hình mở khóa có các biểu tượng chuyển động nhẹ. Khi dùng chuột, con trỏ để lại trái tim nhỏ. Hiệu ứng được tắt khi thiết bị yêu cầu giảm chuyển động. Mã DDMM chỉ là hiệu ứng trang trí và được lưu theo ngày bắt đầu trên từng trình duyệt.
 
 ## Kiểm tra và triển khai
 

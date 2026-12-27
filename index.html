@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f6fc">
   <title>Đếm ngày yêu</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
-  <script src="app.js?v=11" defer></script>
+  <script src="app.js?v=12" defer></script>
 </head>
 <body>
+  <div id="pointer-effects" class="pointer-effects" aria-hidden="true"></div>
   <div id="lock" class="lock-screen">
+    <div class="lock-decor" aria-hidden="true"><span>♥</span><span>✦</span><span>♥</span><span>✦</span></div>
     <div class="lock-card">
       <div class="lock-heart" aria-hidden="true">♥</div>
       <p class="eyebrow" data-text="lockLabel"></p>
       <h1 data-text="title"></h1>
       <p class="muted" data-text="lockHint"></p>
       <form id="unlock-form">
-        <label for="passcode">Mật mã</label>
-        <input id="passcode" type="password" inputmode="numeric" maxlength="12" autocomplete="off" required>
+        <label for="passcode">Mật mã gồm ngày và tháng bắt đầu yêu (DDMM)</label>
+        <input id="passcode" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
         <button type="submit" class="primary wide">Mở khóa</button>
       </form>
       <button id="quick-open" class="ghost wide">♥ Mở nhật ký</button>
