@@ -1,0 +1,15 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const html = await readFile(new URL('../index.html',import.meta.url),'utf8');
+const js = await readFile(new URL('../app.js',import.meta.url),'utf8');
+new vm.Script(js, {filename:'app.js'});
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(ids.length,new Set(ids).size,'Duplicate HTML ID');
+for (const match of js.matchAll(/\$\('([^']+)'\)/g)) assert(ids.includes(match[1]),`Missing HTML ID: ${match[1]}`);
+assert(js.includes("name: 'B?n Nam'"));
+assert(js.includes("name: 'B?n N?'"));
+assert(js.includes("loop: true"));
+const manifest = JSON.parse(await readFile(new URL('../music/playlist.json',import.meta.url),'utf8'));
+assert(Array.isArray(manifest.files));
+console.log(`OK: valid JavaScript, ${ids.length} unique HTML IDs, all static element references, generic names and playlist.`);

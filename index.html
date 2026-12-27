@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi" data-theme="dreamy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff2f5">
+  <title>�?m ng�y y�u</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="lock" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-heart" aria-hidden="true">?</div>
+      <p class="eyebrow" data-text="lockLabel"></p>
+      <h1 data-text="title"></h1>
+      <p class="muted" data-text="lockHint"></p>
+      <form id="unlock-form">
+        <label for="passcode">M?t m?</label>
+        <input id="passcode" type="password" inputmode="numeric" maxlength="12" autocomplete="off" required>
+        <button type="submit" class="primary wide">M? kh�a</button>
+      </form>
+      <button id="quick-open" class="ghost wide">? M? nh?t k?</button>
+      <p class="muted small" id="lock-status" role="status"></p>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">?</span><span data-text="title"></span></a>
+    <div class="toolbar"><label class="sr-only" for="theme">Giao di?n</label><select id="theme" aria-label="Giao di?n"><option value="dreamy">?? H?ng</option><option value="skyblue">?? Tr?i xanh</option><option value="galaxy">?? ��m</option><option value="sunset">?? Ho�ng h�n</option></select><button id="share" class="ghost">Chia s?</button></div>
+  </header>
+  <main id="home" class="shell" inert>
+    <section class="hero">
+      <p class="eyebrow" data-text="heroLabel"></p>
+      <h1 id="couple-name"></h1>
+      <div class="date-line">K? t? <time id="start-date"></time></div>
+      <div class="day-count"><span id="days">0</span><span> ng�y</span></div>
+      <div class="clock" aria-label="Th?i gian �? b�n nhau"><span id="hours">00</span><i>:</i><span id="minutes">00</span><i>:</i><span id="seconds">00</span></div>
+      <div class="clock-labels"><span>Gi?</span><span>Ph�t</span><span>Gi�y</span></div>
+      <p class="muted" id="clock-detail"></p>
+      <div class="profiles" id="profiles"></div>
+      <div class="quote"><p id="quote"></p><div class="button-row"><button id="new-quote" class="ghost">L?i nh?n kh�c</button><button id="heart" class="soft">? <span id="heart-count">0</span></button></div></div>
+    </section>
+    <section id="music" class="panel">
+      <div class="section-head"><div><p class="eyebrow">OUR PLAYLIST</p><h2>Giai �i?u t?nh y�u</h2></div><span id="track-counter" class="pill">0 / 0</span></div>
+      <div class="music-layout"><div class="record" id="record"><span>?</span></div><div class="track-info"><h3 id="track-title">Ch�a c� nh?c</h3><p id="music-status" class="muted" role="status">Th�m t?p nh?c �? b?t �?u.</p><audio id="audio" preload="metadata"></audio><label class="sr-only" for="track-select">Ch?n b�i</label><select id="track-select"></select><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="V? tr� ph�t"><span id="duration">0:00</span></div><div class="player-controls"><button id="prev" aria-label="B�i tr�?c">?</button><button id="play" class="primary" aria-label="Ph�t ho?c t?m d?ng">? Ph�t</button><button id="next" aria-label="B�i ti?p theo">?</button><button id="shuffle" aria-pressed="false" aria-label="Ph�t ng?u nhi�n">??</button></div><div class="volume"><label for="volume">�m l�?ng</label><input id="volume" type="range" min="0" max="100" value="70"></div></div></div>
+      <div class="button-row file-actions"><label class="file-button">+ Ch?n MP3 <input id="pick-files" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac,.aac,.opus" multiple></label><label class="file-button">?? Ch?n th� m?c <input id="pick-folder" type="file" webkitdirectory multiple></label></div>
+      <p class="small muted">Nh?c s? t? chuy?n b�i v� l?p danh s�ch. N?u tr?nh duy?t ch?n t? ph�t, h?y nh?n Ph�t.</p>
+    </section>
+    <div class="columns">
+      <section id="dates" class="panel"><div class="section-head"><h2>V?ng quay h?n h?</h2><select id="wheel-category" aria-label="Ch? �?"><option value="food">�n g??</option><option value="place">�i ��u?</option></select></div><div class="wheel-wrap"><span class="pointer" aria-hidden="true">?</span><canvas id="wheel" width="360" height="360" aria-label="V?ng quay l?a ch?n"></canvas></div><p id="wheel-result" class="muted center" aria-live="polite">H?y quay �? ch?n m?t cu?c h?n.</p><button class="primary wide" id="spin">Quay ngay</button><form id="wheel-add" class="inline-form"><input id="wheel-input" maxlength="50" placeholder="Th�m l?a ch?n" aria-label="Th�m l?a ch?n"><button type="submit">Th�m</button></form><div id="wheel-chips" class="chips"></div></section>
+      <section class="panel"><h2>L? sao t?nh y�u</h2><div class="jar" aria-hidden="true">?<span>?</span>?</div><p id="wish" class="message center" aria-live="polite" data-text="wishHint"></p><button class="primary wide" id="draw-wish">R�t ng�i sao</button><hr><h2>�m SOS</h2><p class="muted" data-text="hugHint"></p><button id="hug" class="soft wide">?? G?i m?t c�i �m</button></section>
+      <section id="plans" class="panel"><div class="section-head"><h2>K? ho?ch c�ng nhau</h2><span class="pill" id="bucket-progress"></span></div><progress id="bucket-bar" max="1" value="0"></progress><ul id="bucket-list" class="list"></ul><form id="bucket-form" class="inline-form"><input id="bucket-input" placeholder="D? �?nh m?i" maxlength="100" required aria-label="D? �?nh m?i"><button type="submit">Th�m</button></form></section>
+      <section class="panel"><div class="section-head"><h2>V� voucher</h2><button id="reset-coupons" class="ghost">L�m m?i</button></div><div id="coupons" class="coupons"></div></section>
+    </div>
+    <section id="memories" class="panel"><div class="section-head"><h2>?nh k? ni?m</h2><button id="add-memory" class="ghost">+ Th�m ?nh</button></div><div id="memories-grid" class="memories"></div></section>
+    <section class="panel"><h2>Th� tay &amp; vi�n nang th?i gian</h2><div id="letters" class="letters"></div></section>
+    <section class="panel"><h2>C?t m?c t?nh y�u</h2><p id="next-milestone" class="muted"></p><progress id="milestone-progress" max="100" value="0"></progress><div id="milestones" class="milestones"></div></section>
+    <section id="games" class="panel"><h2>G�c tr? ch�i c?p ��i</h2><div class="game-tabs" aria-label="Tr? ch�i"><button data-game="catch" aria-pressed="true">? B?t tim</button><button data-game="memory" aria-pressed="false">?? L?t h?nh</button><button data-game="quiz" aria-pressed="false">?? �o �n ?</button></div><div id="game" class="game" aria-live="polite"></div></section>
+    <footer><p data-text="footer"></p><button id="story" class="ghost">T?i ?nh Story 9:16</button></footer>
+  </main>
+  <nav class="bottom-nav" aria-label="�i?u h�?ng"><a href="#home">? Y�u</a><a href="#music">? Nh?c</a><a href="#dates">? Quay</a><a href="#memories">? ?nh</a><a href="#games">? Ch�i</a></nav>
+  <dialog id="dialog"><div class="section-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" aria-label="��ng">?</button></form></div><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <noscript>B?n c?n b?t JavaScript �? s? d?ng trang web.</noscript>
+</body>
+</html>
