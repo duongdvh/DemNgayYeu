@@ -8,7 +8,7 @@ Nhật ký cặp đôi bằng tiếng Việt. Đếm thời gian bên nhau, lưu
 
 ## Thử web mẫu
 
-Bản mẫu mở sẵn với hai nhân vật giả định An và Mai. Hãy chọn tâm trạng, đọc câu hỏi trong ngày, đổi ý tưởng hẹn hò rồi bấm **Lưu kế hoạch**. Ý tưởng xuất hiện trong **Kế hoạch cùng nhau** và có thể đánh dấu hoàn thành.
+Bản mẫu mở sẵn với hai nhãn Người 1 và Người 2. Hãy chọn tâm trạng, đọc câu hỏi trong ngày, đổi ý tưởng hẹn hò rồi bấm **Lưu kế hoạch**. Ý tưởng xuất hiện trong **Kế hoạch cùng nhau** và có thể đánh dấu hoàn thành.
 
 Bản mẫu dùng chung giao diện với nhật ký. Thay đổi trong bản mẫu chỉ tồn tại đến khi tải lại trang và dữ liệu nhật ký của bạn được giữ riêng. Bạn cũng có thể mở `http://localhost:8080/?demo=1#today` khi chạy trên máy.
 
@@ -40,12 +40,12 @@ python -m http.server 8080
 
 ## Tùy chỉnh nhật ký
 
-Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Tên mẫu là **Bạn Nam** và **Bạn Nữ**. Mật mã trang trí mặc định là `0101` và nút mở nhanh đang bật.
+Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hiển thị **Người 1** và **Người 2**. Mật mã trang trí mặc định là `0101` và nút mở nhanh đang bật.
 
 | Trường | Nội dung |
 | --- | --- |
 | `title`, `startDate` | Tên web và thời điểm bắt đầu, ví dụ `2026-01-01T00:00:00+07:00`. |
-| `boy`, `girl` | Tên, ảnh đại diện, emoji, sinh nhật, sở thích và lời nhắn. |
+| `boy`, `girl` | Nhãn hiển thị của hai người. |
 | `defaultTheme` | `dreamy`, `skyblue`, `galaxy` hoặc `sunset`. |
 | `passcode`, `allowQuickOpen` | Mật mã và nút mở nhanh của màn hình chào. |
 | `texts`, `loveQuotes`, `wishStars` | Lời chào, lời nhắn và điều ước. Có thể chèn `{{boy}}`, `{{girl}}` và `{{date}}`. |
@@ -53,11 +53,11 @@ Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Tên mẫu là **Bạn Nam** v�
 | `polaroids`, `letters`, `milestones`, `quiz` | Ảnh mẫu, thư, cột mốc và câu hỏi trò chơi. |
 | `music` | Danh sách tệp, âm lượng, tự phát, lặp và phát ngẫu nhiên. |
 
-Đưa ảnh công khai vào `img/` rồi dùng đường dẫn tương đối, ví dụ `img/anh-dai-dien.jpg`. Câu hỏi trong ngày và gợi ý hẹn hò nằm trong `dailyQuestions` và `dateIdeas` của `app.js`. Một số danh sách có thể ưu tiên những thay đổi đã lưu trên trình duyệt.
+Đưa ảnh công khai vào `img/` rồi dùng đường dẫn tương đối, ví dụ `img/anh-ky-niem.jpg`. Câu hỏi trong ngày và gợi ý hẹn hò nằm trong `dailyQuestions` và `dateIdeas` của `app.js`. Một số danh sách có thể ưu tiên những thay đổi đã lưu trên trình duyệt.
 
 ### Nhạc
 
-Dùng **Chọn MP3** hoặc **Chọn thư mục** nếu chỉ muốn nghe nhạc trên thiết bị hiện tại. Tệp do bạn chọn không được tải lên. Dự án có danh sách nhạc mẫu trống. Nếu có quyền phân phối nhạc, thêm tệp vào `music/` và chạy:
+Dùng **Chọn MP3** hoặc **Chọn thư mục** nếu chỉ muốn nghe nhạc trên thiết bị hiện tại. Tệp do bạn chọn không được tải lên. Khi thêm hoặc thay đổi tệp bạn có quyền phân phối trong `music/`, hãy tạo lại danh sách nhạc:
 
 ```bash
 node scripts/generate-playlist.mjs
@@ -93,7 +93,7 @@ Repo có [workflow GitHub Pages](.github/workflows/pages.yml). Trong **Settings 
 
 A Vietnamese static couple diary with a live counter, annual anniversaries, a daily mood check-in, conversation prompts, and date ideas you can save to a checklist.
 
-[Try the demo](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) with fictional profiles. Demo changes are cleared on reload. For local use, run `python -m http.server 8080` and open `http://localhost:8080/`. Customize the site in `LOVE_CONFIG` in [app.js](app.js). The diary uses local browser storage with JSON backup and restore.
+[Try the demo](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) with the labels Người 1 and Người 2. Demo changes are cleared on reload. For local use, run `python -m http.server 8080` and open `http://localhost:8080/`. Customize the site in `LOVE_CONFIG` in [app.js](app.js). The diary uses local browser storage with JSON backup and restore.
 
 ## Giấy phép
 
