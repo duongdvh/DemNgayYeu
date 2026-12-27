@@ -7,7 +7,7 @@
   <title>Đếm ngày yêu</title>
   <link rel="stylesheet" href="style.css?v=2">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <div id="lock" class="lock-screen">
@@ -55,8 +55,17 @@
     </div>
     <section id="memories" class="panel"><div class="section-head"><h2>Ảnh kỷ niệm</h2><button id="add-memory" class="ghost">+ Thêm ảnh</button></div><div id="memories-grid" class="memories"></div></section>
     <section class="panel"><h2>Thư tay &amp; viên nang thời gian</h2><div id="letters" class="letters"></div></section>
-    <section class="panel"><h2>Cột mốc tình yêu</h2><p id="next-milestone" class="muted"></p><progress id="milestone-progress" max="100" value="0"></progress><div id="milestones" class="milestones"></div></section>
+    <section class="panel"><h2>Cột mốc tình yêu</h2><p id="anniversary" class="message" hidden></p><p id="next-milestone" class="muted"></p><progress id="milestone-progress" max="100" value="0"></progress><div id="milestones" class="milestones"></div></section>
     <section id="games" class="panel"><h2>Góc trò chơi cặp đôi</h2><div class="game-tabs" aria-label="Trò chơi"><button data-game="catch" aria-pressed="true">♥ Bắt tim</button><button data-game="memory" aria-pressed="false">🃏 Lật hình</button><button data-game="quiz" aria-pressed="false">💞 Đo ăn ý</button></div><div id="game" class="game" aria-live="polite"></div></section>
+    <section class="panel" aria-labelledby="backup-title">
+      <h2 id="backup-title">Sao lưu nhật ký</h2>
+      <p class="muted">Tải tệp JSON để giữ ảnh đã lưu, kế hoạch và các thay đổi trên trình duyệt. Hãy giữ tệp ở nơi riêng tư.</p>
+      <div class="button-row">
+        <button id="export-backup" type="button" class="ghost">Tải bản sao lưu</button>
+        <label class="file-button">Chọn bản sao lưu <input id="import-backup" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="backup-status" class="muted small" role="status"></p>
+    </section>
     <footer><p data-text="footer"></p><button id="story" class="ghost">Tải ảnh Story 9:16</button></footer>
   </main>
   <nav class="bottom-nav" aria-label="Điều hướng"><a href="#home">♥ Yêu</a><a href="#music">♫ Nhạc</a><a href="#dates">◎ Quay</a><a href="#memories">▧ Ảnh</a><a href="#games">◇ Chơi</a></nav>

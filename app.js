@@ -46,6 +46,7 @@ const LOVE_CONFIG = {
 'use strict';
 const $ = id => document.getElementById(id);
 const DAY = 864e5;
+const VN_OFFSET = 7 * 60 * 60 * 1000;
 const date = new Date(LOVE_CONFIG.startDate);
 const validDate = Number.isFinite(date.getTime());
 const dateText = validDate ? new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'}).format(date) : 'Chưa đặt ngày';
@@ -62,7 +63,7 @@ function showDialog(title,content){$('dialog-title').textContent=tpl(title);cons
 function safeImage(src){if(!src)return null;try{const url=new URL(src,document.baseURI);if(!['http:','https:','file:','data:','blob:'].includes(url.protocol))return null;if(url.protocol==='data:'&&!/^data:image\/(png|jpeg|webp|gif);base64,/i.test(src))return null;return url.href;}catch{return null;}}
 function photo(container,src,fallback){const url=safeImage(src);if(!url){container.textContent=fallback;return;}const img=el('img');img.alt='';img.loading='lazy';img.addEventListener('error',()=>{container.replaceChildren();container.textContent=fallback;},{once:true});img.src=url;container.append(img);}
 function elapsedDays(){return validDate?Math.max(0,Math.floor((Date.now()-date.getTime())/DAY)):0;}
-function tick(){const total=validDate?Math.max(0,Math.floor((Date.now()-date.getTime())/1000)):0;const days=Math.floor(total/86400);$('days').textContent=days.toLocaleString('vi-VN');$('hours').textContent=pad(Math.floor(total/3600)%24);$('minutes').textContent=pad(Math.floor(total/60)%60);$('seconds').textContent=pad(total%60);$('clock-detail').textContent=validDate?(Date.now()<date.getTime()?'Ngày bắt đầu đang ở tương lai.':`${Math.floor(days/7).toLocaleString('vi-VN')} tuần · ${Math.floor(total/3600).toLocaleString('vi-VN')} giờ · ${Math.floor(total/60).toLocaleString('vi-VN')} phút`):'Hãy kiểm tra LOVE_CONFIG.startDate.';renderMilestones();}
+function tick(){const total=validDate?Math.max(0,Math.floor((Date.now()-date.getTime())/1000)):0;const days=Math.floor(total/86400);$('days').textContent=days.toLocaleString('vi-VN');$('hours').textContent=pad(Math.floor(total/3600)%24);$('minutes').textContent=pad(Math.floor(total/60)%60);$('seconds').textContent=pad(total%60);$('clock-detail').textContent=validDate?(Date.now()<date.getTime()?'Ngày bắt đầu đang ở tương lai.':`${Math.floor(days/7).toLocaleString('vi-VN')} tuần · ${Math.floor(total/3600).toLocaleString('vi-VN')} giờ · ${Math.floor(total/60).toLocaleString('vi-VN')} phút`):'Hãy kiểm tra LOVE_CONFIG.startDate.';renderMilestones();renderAnniversary();}
 function renderProfiles(){const root=$('profiles');root.replaceChildren();for(const person of [LOVE_CONFIG.boy,LOVE_CONFIG.girl]){const card=el('article','profile');const avatar=el('div','avatar');photo(avatar,person.avatar,person.emoji);const info=el('details');info.append(el('summary','','Hồ sơ'),el('p','profile-details',`🎂 ${person.birthday} · ${person.zodiac}`),el('p','profile-details',`Sở thích: ${person.hobby}`),el('p','profile-details',person.quote));card.append(avatar,el('h3','',person.name),el('p','profile-details',person.badge),info);root.append(card);}}
 function applyTheme(theme){const themes=['dreamy','skyblue','galaxy','sunset'];const current=themes.includes(theme)?theme:'dreamy';document.documentElement.dataset.theme=current;$('theme').value=current;set('theme',current);}
 let lastQuote=-1;
@@ -98,7 +99,7 @@ let bucket=get('bucket',LOVE_CONFIG.bucketList.map(text=>({text,done:false})));l
 function renderBucket(){const root=$('bucket-list');root.replaceChildren();bucket.forEach((item,i)=>{const li=el('li'),label=el('label'),check=el('input');check.type='checkbox';check.checked=Boolean(item.done);check.onchange=()=>{item.done=check.checked;set('bucket',bucket);renderBucket();};label.append(check,document.createTextNode(item.text));const remove=btn('✕',()=>{bucket.splice(i,1);set('bucket',bucket);renderBucket();});remove.setAttribute('aria-label','Xóa '+item.text);li.append(label,remove);root.append(li);});const done=bucket.filter(t=>t.done).length;$('bucket-progress').textContent=`${done}/${bucket.length}`;$('bucket-bar').max=Math.max(1,bucket.length);$('bucket-bar').value=done;}
 function renderCoupons(){const root=$('coupons');root.replaceChildren();for(const item of LOVE_CONFIG.coupons){const card=el('article','coupon'),info=el('div');info.append(el('h3','',item.title),el('p','',item.desc));const use=btn(used.includes(item.id)?'Đã dùng':'Sử dụng',()=>{used.push(item.id);set('coupons',used);renderCoupons();toast('Voucher đã được sử dụng!');});use.disabled=used.includes(item.id);card.append(el('span','coupon-icon',item.icon),info,use);root.append(card);}}
 function renderMemories(){const root=$('memories-grid');root.replaceChildren();memories.forEach((item,i)=>{const card=btn('',()=>editMemory(i),'memory');const pic=el('div','memory-photo');photo(pic,item.img,item.emoji||'💞');card.append(pic,el('strong','',item.caption),el('small','',item.date));root.append(card);});}
-function editMemory(index){const item=index===-1?{caption:'',date:'',img:'',emoji:'💕'}:memories[index];const wrap=el('div'),form=el('form'),caption=el('input'),dateInput=el('input'),url=el('input'),file=el('input');caption.placeholder='Lời chú thích';caption.setAttribute('aria-label','Lời chú thích');caption.value=item.caption;caption.required=true;caption.maxLength=100;dateInput.value=item.date;dateInput.placeholder='Ngày kỷ niệm';dateInput.setAttribute('aria-label','Ngày kỷ niệm');url.placeholder='Link ảnh / img/anh.jpg';url.setAttribute('aria-label','Đường dẫn ảnh');url.value=item.img?.startsWith('data:')?'':item.img||'';file.type='file';file.accept='image/png,image/jpeg,image/webp,image/gif';file.setAttribute('aria-label','Chọn ảnh');const save=el('button','primary','Lưu kỷ niệm');save.type='submit';form.append(caption,dateInput,url,file,save);form.onsubmit=async e=>{e.preventDefault();let src=url.value.trim()||item.img||'';if(file.files[0]){const chosen=file.files[0];if(chosen.size>700000){toast('Ảnh cần nhỏ hơn 700 KB để lưu trên trình duyệt.');return;}src=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>resolve('');reader.readAsDataURL(chosen);});}const updated={caption:caption.value.trim(),date:dateInput.value.trim(),img:src,emoji:item.emoji};if(index===-1)memories.push(updated);else memories[index]=updated;if(!set('memories',memories))toast('Ảnh chỉ lưu trong phiên này vì bộ nhớ trình duyệt đã đầy.');renderMemories();$('dialog').close();};if(index!==-1){const img=el('div','memory-photo');photo(img,item.img,item.emoji);wrap.append(img);}wrap.append(form);if(index!==-1)wrap.append(btn('Xóa ảnh',()=>{memories.splice(index,1);set('memories',memories);renderMemories();$('dialog').close();}));showDialog(index===-1?'Thêm kỷ niệm':'Chỉnh sửa kỷ niệm',wrap);}
+function editMemory(index){const item=index===-1?{caption:'',date:'',img:'',emoji:'💕'}:memories[index];const wrap=el('div'),form=el('form'),caption=el('input'),dateInput=el('input'),url=el('input'),file=el('input');caption.placeholder='Lời chú thích';caption.setAttribute('aria-label','Lời chú thích');caption.value=item.caption;caption.required=true;caption.maxLength=100;dateInput.value=item.date;dateInput.placeholder='Ngày kỷ niệm';dateInput.setAttribute('aria-label','Ngày kỷ niệm');url.placeholder='Link ảnh / img/anh.jpg';url.setAttribute('aria-label','Đường dẫn ảnh');url.value=item.img?.startsWith('data:')?'':item.img||'';file.type='file';file.accept='image/png,image/jpeg,image/webp,image/gif';file.setAttribute('aria-label','Chọn ảnh');const save=el('button','primary','Lưu kỷ niệm'),status=el('p','muted small');status.setAttribute('role','status');save.type='submit';form.append(caption,dateInput,url,file,save,status);form.onsubmit=async e=>{e.preventDefault();status.textContent='';let src=url.value.trim()||(item.img?.startsWith('data:')?item.img:'');if(file.files[0]){const chosen=file.files[0];if(chosen.size>700000){status.textContent='Ảnh cần nhỏ hơn 700 KB để lưu trên trình duyệt.';return;}src=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>resolve('');reader.readAsDataURL(chosen);});}if((file.files[0]||src)&&!safeImage(src)){status.textContent='Không đọc được ảnh. Hãy chọn tệp hoặc đường dẫn ảnh hợp lệ.';return;}const updated={caption:caption.value.trim(),date:dateInput.value.trim(),img:src,emoji:item.emoji};if(index===-1)memories.push(updated);else memories[index]=updated;if(!set('memories',memories))toast('Ảnh chỉ lưu trong phiên này vì bộ nhớ trình duyệt đã đầy.');renderMemories();$('dialog').close();};if(index!==-1){const img=el('div','memory-photo');photo(img,item.img,item.emoji);wrap.append(img);}wrap.append(form);if(index!==-1)wrap.append(btn('Xóa ảnh',()=>{memories.splice(index,1);set('memories',memories);renderMemories();$('dialog').close();}));showDialog(index===-1?'Thêm kỷ niệm':'Chỉnh sửa kỷ niệm',wrap);}
 function milestoneDate(days){return validDate?new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(date.getTime()+days*DAY)):'—';}
 function renderLetters(){const root=$('letters');root.replaceChildren();LOVE_CONFIG.letters.forEach(letter=>{const card=btn('',()=>{if(elapsedDays()<letter.days)showDialog(letter.title,`Còn ${letter.days-elapsedDays()} ngày. Mở khóa vào ${milestoneDate(letter.days)}.`);else showDialog(letter.title,letter.body);},'letter');card.append(el('span','',letter.icon),el('h3','',letter.title),el('p','',elapsedDays()>=letter.days?'Đã mở khóa':`Mở ngày ${milestoneDate(letter.days)}`));root.append(card);});}
 let renderedDay=-1;
@@ -112,4 +113,142 @@ function runMemory(){const root=$('game'),board=el('div','game-board'),stats=el(
 function runQuiz(){const root=$('game');let i=0;function render(){root.replaceChildren();if(i>=LOVE_CONFIG.quiz.length){root.append(el('h3','','Đã hoàn thành!'),el('p','muted','Cùng chia sẻ câu trả lời của hai bạn nhé.'),btn('Chơi lại',()=>startGame('quiz'),'primary'));return;}root.append(el('p','muted',`Câu ${i+1}/${LOVE_CONFIG.quiz.length}`),el('h3','',LOVE_CONFIG.quiz[i]));const options=el('div','quiz-options');for(const name of [LOVE_CONFIG.boy.name,LOVE_CONFIG.girl.name,'Cả hai'])options.append(btn(name,()=>{toast(name+' 💕');i++;render();},'soft'));root.append(options);}render();}
 function downloadStory(){const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff1f4';ctx.fillRect(0,0,1080,1920);ctx.fillStyle='#b92957';ctx.textAlign='center';ctx.font='bold 76px sans-serif';ctx.fillText('♥',540,450);ctx.font='60px sans-serif';ctx.fillText(`${LOVE_CONFIG.boy.name}  &  ${LOVE_CONFIG.girl.name}`,540,640,980);ctx.font='bold 220px sans-serif';ctx.fillText(String(elapsedDays()),540,1020,980);ctx.font='48px sans-serif';ctx.fillText('NGÀY BÊN NHAU',540,1120);ctx.fillText(dateText,540,1400);canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='dem-ngay-yeu-story.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');}
 function init(){document.title=LOVE_CONFIG.title;document.querySelectorAll('[data-text]').forEach(node=>{node.textContent=tpl(node.dataset.text==='title'?LOVE_CONFIG.title:LOVE_CONFIG.texts[node.dataset.text]);});$('couple-name').textContent=`${LOVE_CONFIG.boy.name} & ${LOVE_CONFIG.girl.name}`;$('start-date').textContent=dateText;if(validDate)$('start-date').dateTime=date.toISOString();$('heart-count').textContent=String(hearts);$('heart').onclick=()=>{hearts++;$('heart-count').textContent=String(hearts);set('hearts',hearts);};$('new-quote').onclick=updateQuote;updateQuote();applyTheme(get('theme',LOVE_CONFIG.defaultTheme));$('theme').onchange=e=>applyTheme(e.target.value);document.querySelector('.topbar').inert=true;document.querySelector('.bottom-nav').inert=true;$('quick-open').hidden=!LOVE_CONFIG.allowQuickOpen;$('quick-open').onclick=unlock;$('unlock-form').onsubmit=e=>{e.preventDefault();if($('passcode').value===String(LOVE_CONFIG.passcode))unlock();else $('lock-status').textContent='Mật mã chưa đúng.';};$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Đã sao chép liên kết.');}catch{showDialog('Liên kết chia sẻ',location.href.split('#')[0]);}};renderProfiles();setupMusic();tick();setInterval(tick,1000);renderWheel();$('wheel-category').onchange=renderWheel;$('spin').onclick=spinWheel;$('wheel-add').onsubmit=e=>{e.preventDefault();if(spinning)return;const v=$('wheel-input').value.trim();if(!v)return;if(wheelList().length>=18)return toast('Tối đa 18 lựa chọn.');wheelList().push(v);set('wheel',wheelData);$('wheel-input').value='';renderWheel();};$('draw-wish').onclick=()=>{if(!LOVE_CONFIG.wishStars.length)return;wishIndex=(wishIndex+1)%LOVE_CONFIG.wishStars.length;$('wish').textContent=tpl(LOVE_CONFIG.wishStars[wishIndex]);};$('hug').onclick=()=>showDialog('Một chiếc ôm thật ấm áp',`🫂 ${LOVE_CONFIG.boy.name} và ${LOVE_CONFIG.girl.name} — hãy luôn dành cho nhau những cái ôm!`);renderBucket();$('bucket-form').onsubmit=e=>{e.preventDefault();const v=$('bucket-input').value.trim();if(!v)return;bucket.push({text:v,done:false});set('bucket',bucket);$('bucket-input').value='';renderBucket();};renderCoupons();$('reset-coupons').onclick=()=>{used=[];set('coupons',used);renderCoupons();};renderMemories();$('add-memory').onclick=()=>editMemory(-1);document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));startGame('catch');$('story').onclick=downloadStory;document.addEventListener('visibilitychange',()=>{if(document.hidden&&gameKind==='catch'&&gameTimer)startGame('catch');});}
+function vietnamDay(timestamp) {
+  return Math.floor((timestamp + VN_OFFSET) / DAY);
+}
+
+function nextAnniversary(start, now) {
+  const today = vietnamDay(now);
+  const firstDay = vietnamDay(start);
+  const firstDate = new Date(firstDay * DAY);
+  const month = firstDate.getUTCMonth();
+  const day = firstDate.getUTCDate();
+  const firstYear = firstDate.getUTCFullYear();
+  let year = Math.max(firstYear + 1, new Date(today * DAY).getUTCFullYear());
+  function anniversaryDay(candidateYear) {
+    const lastDay = new Date(Date.UTC(candidateYear, month + 1, 0)).getUTCDate();
+    return Date.UTC(candidateYear, month, Math.min(day, lastDay)) / DAY;
+  }
+  if (anniversaryDay(year) < today) year++;
+  const target = anniversaryDay(year);
+  return { years: year - firstYear, remaining: target - today, date: new Date(target * DAY) };
+}
+
+let renderedAnniversaryDay;
+function renderAnniversary() {
+  if (!validDate) return;
+  const now = Date.now();
+  const today = vietnamDay(now);
+  const banner = $('anniversary');
+  const started = now >= date.getTime();
+  if (banner.hidden === !started && today === renderedAnniversaryDay) return;
+  renderedAnniversaryDay = today;
+  banner.hidden = !started;
+  if (!started) return;
+  const {years, remaining, date: target} = nextAnniversary(date.getTime(), now);
+  const dateLabel = target.toLocaleDateString('vi-VN', {timeZone:'UTC'});
+  banner.textContent = remaining === 0
+    ? `Hôm nay là kỷ niệm ${years} năm bên nhau! 💕`
+    : `Còn ${remaining.toLocaleString('vi-VN')} ngày đến kỷ niệm ${years} năm (${dateLabel}).`;
+}
+
+const backupKeys = ['theme', 'hearts', 'wheel', 'bucket', 'coupons', 'memories', 'catch-high'];
+const backupLimit = 6 * 1024 * 1024;
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isString = value => typeof value === 'string';
+const isCount = value => Number.isSafeInteger(value) && value >= 0;
+const stringList = value => Array.isArray(value) && value.every(isString);
+const backupValidators = {
+  theme: value => ['dreamy','skyblue','galaxy','sunset'].includes(value),
+  hearts: isCount,
+  'catch-high': isCount,
+  wheel: value => isRecord(value) && ['food','place'].every(key =>
+    stringList(value[key]) && value[key].length >= 2 && value[key].length <= 18),
+  bucket: value => Array.isArray(value) && value.every(item =>
+    isRecord(item) && isString(item.text) && typeof item.done === 'boolean'),
+  coupons: stringList,
+  memories: value => Array.isArray(value) && value.every(item => isRecord(item)
+    && isString(item.caption) && isString(item.date)
+    && (item.emoji === undefined || isString(item.emoji))
+    && (item.img === '' || (isString(item.img) && !/^blob:/i.test(item.img) && safeImage(item.img))))
+};
+
+function parseBackup(contents) {
+  const backup = JSON.parse(contents);
+  if (!isRecord(backup) || backup.app !== 'DemNgayYeu' || backup.version !== 1
+      || !isRecord(backup.data) || !Object.entries(backup.data).every(([key, value]) =>
+        backupKeys.includes(key) && backupValidators[key](value))) {
+    throw new Error('Invalid backup');
+  }
+  return backup.data;
+}
+
+function restoreBackup(data) {
+  const previous = backupKeys.map(key => [key, localStorage.getItem('demngayyeu:' + key)]);
+  const replace = entries => {
+    for (const key of backupKeys) localStorage.removeItem('demngayyeu:' + key);
+    for (const [key, value] of entries) {
+      if (value !== null) localStorage.setItem('demngayyeu:' + key, value);
+    }
+  };
+  try {
+    replace(Object.entries(data).map(([key, value]) => [key, JSON.stringify(value)]));
+  } catch {
+    try { replace(previous); }
+    catch { return 'Không thể hoàn tác đầy đủ. Hãy giữ tệp sao lưu để thử lại.'; }
+    return 'Không đủ dung lượng để khôi phục. Dữ liệu trước đó đã được giữ lại.';
+  }
+  return '';
+}
+
+function setupBackups() {
+  const status = $('backup-status');
+  $('export-backup').onclick = () => {
+    try {
+      const data = {};
+      for (const key of backupKeys) {
+        const value = localStorage.getItem('demngayyeu:' + key);
+        if (value !== null) data[key] = JSON.parse(value);
+      }
+      const contents = JSON.stringify({app:'DemNgayYeu', version:1, data});
+      parseBackup(contents);
+      const url = URL.createObjectURL(new Blob([contents], {type:'application/json'}));
+      const link = el('a');
+      link.href = url;
+      link.download = 'dem-ngay-yeu-sao-luu.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Đã tạo bản sao lưu.';
+    } catch {
+      status.textContent = 'Không đọc được dữ liệu đã lưu trên trình duyệt.';
+    }
+  };
+  $('import-backup').onchange = async event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    let data;
+    try {
+      if (file.size > backupLimit) throw new Error('Backup too large');
+      data = parseBackup(await file.text());
+    } catch {
+      status.textContent = 'Tệp sao lưu không hợp lệ hoặc lớn hơn 6 MB.';
+      return;
+    }
+    const content = el('div');
+    content.append(el('p', '', 'Khôi phục sẽ thay thế dữ liệu nhật ký hiện có trên trình duyệt này.'),
+      btn('Khôi phục dữ liệu', () => {
+        try { status.textContent = restoreBackup(data); }
+        catch { status.textContent = 'Trình duyệt không cho phép lưu dữ liệu.'; }
+        if (status.textContent) {
+          showDialog('Không thể khôi phục', status.textContent);
+          return;
+        }
+        location.reload();
+      }, 'primary'));
+    showDialog('Khôi phục bản sao lưu', content);
+  };
+}
+
 init();
+setupBackups();

@@ -20,6 +20,9 @@ Website tĩnh dành cho các cặp đôi: đồng hồ đếm ngày bên nhau, n
 - Vòng quay hẹn hò, lọ sao, ôm SOS, voucher, checklist, polaroid, thư tay và viên nang thời gian.
 - Ba mini-game: bắt tim, lật hình, đo ăn ý; tải ảnh Story 9:16, chia sẻ đường dẫn.
 - Dữ liệu tương tác được lưu trong `localStorage` trên từng trình duyệt, không đồng bộ qua mạng.
+- Ngày kỷ niệm hằng năm được tính theo lịch Việt Nam. Với ngày bắt đầu 29/2, năm không nhuận dùng ngày 28/2.
+
+Để chuyển thiết bị hoặc giữ một bản dự phòng, dùng **Sao lưu nhật ký** ở cuối trang. Tải tệp JSON trên trình duyệt cũ, rồi chọn tệp đó trên trình duyệt mới và xác nhận khôi phục. Khôi phục thay thế các thay đổi hiện có của nhật ký trên trình duyệt đích. Tệp chứa dữ liệu đã lưu, gồm ảnh tải lên từ máy, và có thể chứa đường dẫn đến ảnh bên ngoài. Tệp không chứa nhạc đã chọn, tài nguyên của website hay cấu hình trong `app.js`.
 
 ### 2. Cấu trúc
 
@@ -162,6 +165,8 @@ Mã nguồn được phát hành theo **MIT**; giữ lại thông báo bản quy
 ### Features
 
 Live day, hour, minute and second counter; automatically calculated milestones; configurable couple profiles; four themes; decorative lock screen; sequential looping audio player with seeking, shuffle, volume, multi-file/folder import; date wheel, wish jar, hug, coupons, bucket list, memory photos, letters, milestone capsules, three mini-games and downloadable story images. No backend or API keys. Interactive changes are kept in the current browser's local storage.
+
+The anniversary countdown follows the Vietnam calendar. For a February 29 start, it uses February 28 in non-leap years. Use **Sao lưu nhật ký** at the bottom of the site to export locally saved changes as JSON and restore them in another browser. Restoring replaces the destination browser’s saved diary data. The backup does not include music or site configuration.
 
 ### Run locally
 
