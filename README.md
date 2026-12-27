@@ -99,6 +99,10 @@ A Vietnamese static couple diary with a live counter, annual anniversaries, a da
 
 [Try the demo](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) with the labels Người 1 and Người 2. Demo changes are cleared on reload. For local use, run `python -m http.server 8080` and open `http://localhost:8080/`. Customize the site in `LOVE_CONFIG` in [app.js](app.js). The diary uses local browser storage with JSON backup and restore.
 
+## Tác giả
+
+[@hackato-duongdvh](https://github.com/hackato-duongdvh)
+
 ## Giấy phép
 
 Mã nguồn dùng giấy phép [MIT](LICENSE). Xem [ASSET-LICENSES.md](ASSET-LICENSES.md) để biết nguồn ảnh minh họa và giấy phép tài nguyên.
