@@ -54,12 +54,24 @@ if (demoMode) {
 }
 const DAY = 864e5;
 const VN_OFFSET = 7 * 60 * 60 * 1000;
-const date = new Date(LOVE_CONFIG.startDate);
-const validDate = Number.isFinite(date.getTime());
-const dateText = validDate ? new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'}).format(date) : 'Chưa đặt ngày';
+let date = new Date(LOVE_CONFIG.startDate);
+let validDate = Number.isFinite(date.getTime());
+let dateText = validDate ? new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'}).format(date) : 'Chưa đặt ngày';
 const tpl = text => String(text ?? '').replace(/\{\{(boy|girl|date)\}\}/g,(_,key)=>({boy:LOVE_CONFIG.boy.name,girl:LOVE_CONFIG.girl.name,date:dateText}[key]));
 const get = (key, fallback) => {if(demoMode)return demoData.has(key)?structuredClone(demoData.get(key)):fallback;try{const v=localStorage.getItem('demngayyeu:'+key);return v===null?fallback:JSON.parse(v);}catch{return fallback;}};
 const set = (key, value) => {if(demoMode){demoData.set(key,structuredClone(value));return true;}try{localStorage.setItem('demngayyeu:'+key,JSON.stringify(value));return true;}catch{return false;}};
+const savedCouple = get('couple', null);
+function applyCouple(value) {
+  LOVE_CONFIG.boy.name = value.boy;
+  LOVE_CONFIG.girl.name = value.girl;
+  LOVE_CONFIG.startDate = value.startDate + 'T00:00:00+07:00';
+  date = new Date(LOVE_CONFIG.startDate);
+  validDate = Number.isFinite(date.getTime());
+  dateText = new Intl.DateTimeFormat('vi-VN', {timeZone:'Asia/Ho_Chi_Minh', day:'2-digit', month:'2-digit', year:'numeric'}).format(date);
+}
+if (savedCouple && typeof savedCouple.boy === 'string' && typeof savedCouple.girl === 'string'
+    && /^\d{4}-\d{2}-\d{2}$/.test(savedCouple.startDate)
+    && Number.isFinite(new Date(savedCouple.startDate + 'T00:00:00+07:00').getTime())) applyCouple(savedCouple);
 const el = (tag, cls, content) => {const node=document.createElement(tag);if(cls)node.className=cls;if(content!==undefined)node.textContent=tpl(content);return node;};
 const btn = (title, action, cls='')=>{const b=el('button',cls,title);b.type='button';b.addEventListener('click',action);return b;};
 const rand = arr => arr.length ? arr[Math.floor(Math.random()*arr.length)] : '';
@@ -491,9 +503,64 @@ function setupToday() {
   };
 }
 
+function editCouple() {
+  const form = el('form');
+  const fields = [
+    ['Tên người 1', 'boy', LOVE_CONFIG.boy.name],
+    ['Tên người 2', 'girl', LOVE_CONFIG.girl.name],
+    ['Ngày bắt đầu yêu', 'startDate', new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)]
+  ];
+  const inputs = {};
+  for (const [labelText, key, value] of fields) {
+    const label = el('label', '', labelText);
+    const input = el('input');
+    input.type = key === 'startDate' ? 'date' : 'text';
+    input.value = value;
+    input.required = true;
+    if (key !== 'startDate') input.maxLength = 40;
+    label.append(input);
+    form.append(label);
+    inputs[key] = input;
+  }
+  const status = el('p', 'muted small');
+  status.setAttribute('role', 'status');
+  const save = el('button', 'primary', 'Lưu thay đổi');
+  save.type = 'submit';
+  form.append(status, save);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const value = {boy:inputs.boy.value.trim(), girl:inputs.girl.value.trim(), startDate:inputs.startDate.value};
+    if (!value.boy || !value.girl || !/^\d{4}-\d{2}-\d{2}$/.test(value.startDate)
+        || !Number.isFinite(new Date(value.startDate + 'T00:00:00+07:00').getTime())) {
+      status.textContent = 'Hãy nhập tên và ngày hợp lệ.';
+      return;
+    }
+    if (!set('couple', value)) {
+      status.textContent = 'Không lưu được thông tin trên trình duyệt.';
+      return;
+    }
+    applyCouple(value);
+    $('couple-name').textContent = `${value.boy} & ${value.girl}`;
+    $('start-date').textContent = dateText;
+    $('start-date').dateTime = date.toISOString();
+    document.querySelectorAll('[data-avatar]').forEach(button => button.setAttribute('aria-label', 'Đổi ảnh đại diện ' + LOVE_CONFIG[button.dataset.avatar].name));
+    document.querySelectorAll('[data-text]').forEach(node => { node.textContent = tpl(node.dataset.text === 'title' ? LOVE_CONFIG.title : LOVE_CONFIG.texts[node.dataset.text]); });
+    lastQuote = -1;
+    updateQuote();
+    renderedDay = -1;
+    renderedAnniversaryDay = undefined;
+    tick();
+    renderMemories();
+    startGame(gameKind);
+    $('dialog').close();
+    toast('Đã lưu thông tin.');
+  };
+  showDialog('Chỉnh thông tin hai người', form);
+}
 setupToday();
 setupAvatars();
 init();
+$('edit-couple').onclick = editCouple;
 if (demoMode) {
   $('demo-banner').hidden = false;
   $('backup-panel').hidden = true;

@@ -41,6 +41,9 @@ python -m http.server 8080
 
 ## Tùy chỉnh nhật ký
 
+Bấm **Chỉnh tên và ngày bắt đầu** trên trang để lưu thông tin trên trình duyệt. Ngày được tính từ 00:00 theo giờ Việt Nam. Thông tin này không nằm trong bản sao lưu JSON.
+
+
 Sửa `LOVE_CONFIG` ở đầu [app.js](app.js). Nhật ký và bản mẫu hiển thị **Người 1** và **Người 2**. Mật mã trang trí mặc định là `0101` và nút mở nhanh đang bật.
 
 | Trường | Nội dung |
