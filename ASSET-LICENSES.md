@@ -1,4 +1,4 @@
-# Asset licenses / Gi?y ph�p t�i nguy�n
+# Asset licenses / Giấy phép tài nguyên
 
 - `LICENSE`: MIT applies to the project source code and original repository documentation.
 - `favicon.svg`: original simple heart icon included with this implementation, MIT.

@@ -1,50 +1,50 @@
-# ?? DemNgayYeu � �?m ng�y y�u
+# 💕 DemNgayYeu — Đếm ngày yêu
 
-Website t?nh d�nh cho c�c c?p ��i: �?ng h? �?m ng�y b�n nhau, nh?t k? v� nh?ng ti?n �ch l?ng m?n. Kh�ng c?n m�y ch?, c� s? d? li?u, t�i kho?n hay API key. | A static love day counter and couple diary.
+Website tĩnh dành cho các cặp đôi: đồng hồ đếm ngày bên nhau, nhật ký và những tiện ích lãng mạn. Không cần máy chủ, cơ sở dữ liệu, tài khoản hay API key. | A static love day counter and couple diary.
 
-[Ti?ng Vi?t](#-ti?ng-vi?t) � [English](#-english) � [GitHub Pages](https://duongdvh.github.io/DemNgayYeu/) � [MIT License](LICENSE)
+[Tiếng Việt](#-tiếng-việt) · [English](#-english) · [GitHub Pages](https://duongdvh.github.io/DemNgayYeu/) · [MIT License](LICENSE)
 
-> **T?nh tr?ng t�i nguy�n:** m? ngu?n �? ��?c l�m l?i d?a tr�n n?i dung d? �n g?c �? lo?i b? d? li?u c� nh�n. N�m t?p MP3 g?c v� favicon WebP ch�a c� trong repo do kh�ng l?y ��?c t?p nh? ph�n. H?y th�m ch�ng v�o th� m?c nh?c v� thay bi?u t�?ng n?u b?n c� quy?n ph�n ph?i. Giao di?n hi?n t?i ho?t �?ng khi kh�ng c� nh?c.
+> **Tình trạng tài nguyên:** mã nguồn đã được làm lại dựa trên nội dung dự án gốc để loại bỏ dữ liệu cá nhân. Năm tệp MP3 gốc và favicon WebP chưa có trong repo do không lấy được tệp nhị phân. Hãy thêm chúng vào thư mục nhạc và thay biểu tượng nếu bạn có quyền phân phối. Giao diện hiện tại hoạt động khi không có nhạc.
 
 <details open>
-<summary>???? Ti?ng Vi?t � H�?ng d?n �?y �?</summary>
+<summary>🇻🇳 Tiếng Việt — Hướng dẫn đầy đủ</summary>
 
-## ???? Ti?ng Vi?t
+## 🇻🇳 Tiếng Việt
 
-### 1. Ch?c n�ng
+### 1. Chức năng
 
-- �?ng h? �?m ng�y, gi?, ph�t, gi�y k? t? ng�y k? ni?m; c?t m?c ��?c t�nh t? �?ng.
-- Hai h? s� m?c �?nh **B?n Nam** v� **B?n N?**, kh�ng d�ng t�n, ?nh, sinh nh?t c� nh�n th?t.
-- B?n giao di?n m�u; m�n h?nh m? kh�a trang tr�; th�ng �i?p y�u th��ng v� n�t th? tim.
-- Nh?c MP3: t? ph�t sau t��ng t�c / m? kh�a, l?n l�?t ph�t h?t danh s�ch r?i l?p l?i; ch?n b�i, chuy?n b�i, t?m d?ng, �m l�?ng, tua, ng?u nhi�n, ch?n file v� th� m?c t? m�y.
-- V?ng quay h?n h?, l? sao, �m SOS, voucher, checklist, polaroid, th� tay v� vi�n nang th?i gian.
-- Ba mini-game: b?t tim, l?t h?nh, �o �n ?; t?i ?nh Story 9:16, chia s? ��?ng d?n.
-- D? li?u t��ng t�c ��?c l�u trong `localStorage` tr�n t?ng tr?nh duy?t, kh�ng �?ng b? qua m?ng.
+- Đồng hồ đếm ngày, giờ, phút, giây kể từ ngày kỷ niệm; cột mốc được tính tự động.
+- Hai hồ sơ mặc định **Bạn Nam** và **Bạn Nữ**, không dùng tên, ảnh, sinh nhật cá nhân thật.
+- Bốn giao diện màu; màn hình mở khóa trang trí; thông điệp yêu thương và nút thả tim.
+- Nhạc MP3: tự phát sau tương tác / mở khóa, lần lượt phát hết danh sách rồi lặp lại; chọn bài, chuyển bài, tạm dừng, âm lượng, tua, ngẫu nhiên, chọn file và thư mục từ máy.
+- Vòng quay hẹn hò, lọ sao, ôm SOS, voucher, checklist, polaroid, thư tay và viên nang thời gian.
+- Ba mini-game: bắt tim, lật hình, đo ăn ý; tải ảnh Story 9:16, chia sẻ đường dẫn.
+- Dữ liệu tương tác được lưu trong `localStorage` trên từng trình duyệt, không đồng bộ qua mạng.
 
-### 2. C?u tr�c
+### 2. Cấu trúc
 
 ```text
 DemNgayYeu/
-??? index.html                  # Giao di?n
-??? style.css                   # CSS, theme v� responsive
-??? app.js                      # C?u h?nh LOVE_CONFIG & x? l?
-??? favicon.svg                 # Bi?u t�?ng m?c �?nh
-??? img/                        # ?nh t�y ch?nh
-??? music/                      # B�i nh?c + playlist.json
-??? scripts/
-?   ??? generate-playlist.mjs    # Qu�t th� m?c nh?c
-?   ??? check.mjs                # Ki?m tra c� ph�p v� ID giao di?n
-??? .github/workflows/pages.yml # Tri?n khai t? �?ng
-??? ASSET-LICENSES.md           # B?n quy?n t�i nguy�n
-??? LICENSE                    # MIT cho m? ngu?n
-??? README.md
+├── index.html                  # Giao diện
+├── style.css                   # CSS, theme và responsive
+├── app.js                      # Cấu hình LOVE_CONFIG & xử lý
+├── favicon.svg                 # Biểu tượng mặc định
+├── img/                        # Ảnh tùy chỉnh
+├── music/                      # Bài nhạc + playlist.json
+├── scripts/
+│   ├── generate-playlist.mjs    # Quét thư mục nhạc
+│   └── check.mjs                # Kiểm tra cú pháp và ID giao diện
+├── .github/workflows/pages.yml # Triển khai tự động
+├── ASSET-LICENSES.md           # Bản quyền tài nguyên
+├── LICENSE                    # MIT cho mã nguồn
+└── README.md
 ```
 
-### 3. C�ch ch?y tr�n m�y t�nh
+### 3. Cách chạy trên máy tính
 
-**C�ch A � kh�ng c�i g?:** m? trang repo, ch?n **Code ? Download ZIP**, gi?i n�n. M? `index.html` b?ng Chrome, Edge, Firefox ho?c Safari. H?u h?t t�nh n�ng ho?t �?ng tr?c ti?p; n?u playlist t? t?o kh�ng t?i ��?c v? c� ch? `file://`, d�ng n�t **Ch?n MP3**/**Ch?n th� m?c** ho?c khai b�o `music.files` trong `app.js`.
+**Cách A — không cài gì:** mở trang repo, chọn **Code → Download ZIP**, giải nén. Mở `index.html` bằng Chrome, Edge, Firefox hoặc Safari. Hầu hết tính năng hoạt động trực tiếp; nếu playlist tự tạo không tải được vì cơ chế `file://`, dùng nút **Chọn MP3**/**Chọn thư mục** hoặc khai báo `music.files` trong `app.js`.
 
-**C�ch B � localhost (�? xu?t):** c�i [Node.js](https://nodejs.org/) v� [Git](https://git-scm.com/) n?u ch�a c�. Trong PowerShell ho?c Terminal:
+**Cách B — localhost (đề xuất):** cài [Node.js](https://nodejs.org/) và [Git](https://git-scm.com/) nếu chưa có. Trong PowerShell hoặc Terminal:
 
 ```bash
 git clone https://github.com/duongdvh/DemNgayYeu.git
@@ -54,19 +54,19 @@ node scripts/check.mjs
 npx --yes http-server . -p 8080 -c-1
 ```
 
-M? `http://localhost:8080`. Nh?n `Ctrl+C` trong Terminal �? t?t m�y ch?. L?nh `npx` c?n Internet l?n �?u �? t?i `http-server` t? npm.
+Mở `http://localhost:8080`. Nhấn `Ctrl+C` trong Terminal để tắt máy chủ. Lệnh `npx` cần Internet lần đầu để tải `http-server` từ npm.
 
-N?u �? c�i Python 3, c� th? ch?y kh�ng c?n npm:
+Nếu đã cài Python 3, có thể chạy không cần npm:
 
 ```bash
 python -m http.server 8080
 ```
 
-N?u m? tr�n �i?n tho?i c�ng Wi-Fi, ch?y HTTP server tr�n m�y t�nh, d�ng IP LAN c?a m�y thay localhost. Ch? m? c?ng trong m?ng b?n tin c?y.
+Nếu mở trên điện thoại cùng Wi-Fi, chạy HTTP server trên máy tính, dùng IP LAN của máy thay localhost. Chỉ mở cổng trong mạng bạn tin cậy.
 
-### 4. S?a th�ng tin c?a c?p ��i trong app.js
+### 4. Sửa thông tin của cặp đôi trong app.js
 
-M? th� m?c b?ng VS Code ho?c tr?nh so?n th?o v�n b?n. ? �?u `app.js`, t?m `const LOVE_CONFIG` v� s?a c�c tr�?ng, kh�ng c?n ch?nh logic b�n d�?i. D? li?u m?c �?nh:
+Mở thư mục bằng VS Code hoặc trình soạn thảo văn bản. Ở đầu `app.js`, tìm `const LOVE_CONFIG` và sửa các trường, không cần chỉnh logic bên dưới. Dữ liệu mặc định:
 
 ```js
 startDate: '2026-01-01T00:00:00+07:00',
@@ -75,30 +75,30 @@ allowQuickOpen: true,
 defaultTheme: 'dreamy',
 ```
 
-| Tr�?ng | C�ng d?ng |
+| Trường | Công dụng |
 | --- | --- |
-| `title` | T�n website |
-| `startDate` | Ng�y gi? y�u; `+07:00` l� m�i gi? Vi?t Nam |
-| `passcode`, `allowQuickOpen` | M?t m? m? kh�a trang tr� / n�t m? nhanh |
-| `boy`, `girl` | T�n, ?nh, emoji, sinh nh?t, cung ho�ng �?o, s? th�ch, c�u n�i |
-| `texts` | Ti�u �?, l?i ch�o, ch�n trang |
-| `loveQuotes`, `wishStars` | Tr�ch d?n, �i?u �?c |
-| `coupons`, `bucketList`, `wheelOptions` | Voucher, k? ho?ch, v?ng quay |
-| `polaroids`, `letters`, `milestones` | K? ni?m, th� tay v� c?t m?c |
-| `quiz` | C�u h?i mini-game |
-| `music` | File nh?c, t? ph�t, l?p, ng?u nhi�n, �m l�?ng |
+| `title` | Tên website |
+| `startDate` | Ngày giờ yêu; `+07:00` là múi giờ Việt Nam |
+| `passcode`, `allowQuickOpen` | Mật mã mở khóa trang trí / nút mở nhanh |
+| `boy`, `girl` | Tên, ảnh, emoji, sinh nhật, cung hoàng đạo, sở thích, câu nói |
+| `texts` | Tiêu đề, lời chào, chân trang |
+| `loveQuotes`, `wishStars` | Trích dẫn, điều ước |
+| `coupons`, `bucketList`, `wheelOptions` | Voucher, kế hoạch, vòng quay |
+| `polaroids`, `letters`, `milestones` | Kỷ niệm, thư tay và cột mốc |
+| `quiz` | Câu hỏi mini-game |
+| `music` | File nhạc, tự phát, lặp, ngẫu nhiên, âm lượng |
 
-V� d? ch?nh t�n v� ?nh: �?i `boy.name`, `girl.name`; th�m ?nh v�o `img/` v� s?a `boy.avatar` th�nh `'img/ban-nam.jpg'`, `girl.avatar` th�nh `'img/ban-nu.jpg'`. N?u b? tr?ng, web hi?n th? emoji. D�ng `{{boy}}`, `{{girl}}`, `{{date}}` trong c�u ch? �? t�n v� ng�y ��?c c?p nh?t t? �?ng. �?t `days` trong th� ho?c c?t m?c t�nh t? ng�y b?t �?u.
+Ví dụ chỉnh tên và ảnh: đổi `boy.name`, `girl.name`; thêm ảnh vào `img/` và sửa `boy.avatar` thành `'img/ban-nam.jpg'`, `girl.avatar` thành `'img/ban-nu.jpg'`. Nếu bỏ trống, web hiển thị emoji. Dùng `{{boy}}`, `{{girl}}`, `{{date}}` trong câu chữ để tên và ngày được cập nhật tự động. Đặt `days` trong thư hoặc cột mốc tính từ ngày bắt đầu.
 
-> M?t m? n�y ch? l� hi?u ?ng giao di?n, ai xem m? ngu?n �?u �?c ��?c. Kh�ng nh?p m?t kh?u th?t, token, ?nh ri�ng t� ho?c th�ng tin nh?y c?m v�o repository public.
+> Mật mã này chỉ là hiệu ứng giao diện, ai xem mã nguồn đều đọc được. Không nhập mật khẩu thật, token, ảnh riêng tư hoặc thông tin nhạy cảm vào repository public.
 
-N?u b?n �?i c?u h?nh m� tr?nh duy?t v?n hi?n danh s�ch c?, m? DevTools ? Application / Storage ? Local Storage ? x�a **ch?** c�c kh�a b?t �?u b?ng `demngayyeu:`; thao t�c n�y x�a c�c ch?nh s?a c?c b?, kh�ng x�a file GitHub.
+Nếu bạn đổi cấu hình mà trình duyệt vẫn hiện danh sách cũ, mở DevTools → Application / Storage → Local Storage → xóa **chỉ** các khóa bắt đầu bằng `demngayyeu:`; thao tác này xóa các chỉnh sửa cục bộ, không xóa file GitHub.
 
-### 5. Th�m nh?c
+### 5. Thêm nhạc
 
-1. Ch�p to�n b? t?p MP3 h?p l? v�o `music/` (g?m c? th� m?c con n?u mu?n). V� d?: `music/music (1).mp3` �?n `music/music (5).mp3`.
-2. V?i m�y t�nh: ch?y `node scripts/generate-playlist.mjs`; script t?o `music/playlist.json` t? t?t c? file audio, s?p x?p theo t�n t? nhi�n (1, 2, 3�).
-3. Ho?c s?a th? c�ng `LOVE_CONFIG.music.files`:
+1. Chép toàn bộ tệp MP3 hợp lệ vào `music/` (gồm cả thư mục con nếu muốn). Ví dụ: `music/music (1).mp3` đến `music/music (5).mp3`.
+2. Với máy tính: chạy `node scripts/generate-playlist.mjs`; script tạo `music/playlist.json` từ tất cả file audio, sắp xếp theo tên tự nhiên (1, 2, 3…).
+3. Hoặc sửa thủ công `LOVE_CONFIG.music.files`:
 
 ```js
 music: {
@@ -107,27 +107,27 @@ music: {
 },
 ```
 
-�?m b?o t�n v� ph?n m? r?ng tr�ng kh?p ho�n to�n (ph�n bi?t hoa/th�?ng tr�n GitHub Pages). Manifest t? t?o ��?c �u ti�n n?u c� b�i; n?u manifest tr?ng, web l?y danh s�ch t? c?u h?nh. �?t `loop: false` �? d?ng khi h?t danh s�ch tu?n t?. Tr?nh duy?t c� th? ch?n �m thanh tr�?c t��ng t�c �?u ti�n: nh?n M? kh�a ho?c Ph�t. N?u d�ng n�t ch?n MP3 / th� m?c, c�c b�i ch? ph�t tr�n thi?t b? hi?n t?i, kh�ng upload l�n GitHub. Th? t? ph�t c� th? �?i b?ng c�ch �?t ti?n t? `01-`, `02-` cho t�n t?p.
+Đảm bảo tên và phần mở rộng trùng khớp hoàn toàn (phân biệt hoa/thường trên GitHub Pages). Manifest tự tạo được ưu tiên nếu có bài; nếu manifest trống, web lấy danh sách từ cấu hình. Đặt `loop: false` để dừng khi hết danh sách tuần tự. Trình duyệt có thể chặn âm thanh trước tương tác đầu tiên: nhấn Mở khóa hoặc Phát. Nếu dùng nút chọn MP3 / thư mục, các bài chỉ phát trên thiết bị hiện tại, không upload lên GitHub. Thứ tự phát có thể đổi bằng cách đặt tiền tố `01-`, `02-` cho tên tệp.
 
-### 6. Ch?nh tr?c ti?p tr�n GitHub (kh�ng c?n PC)
+### 6. Chỉnh trực tiếp trên GitHub (không cần PC)
 
-1. ��ng nh?p GitHub, m? [repository](https://github.com/duongdvh/DemNgayYeu) ho?c fork v? t�i kho?n c?a b?n.
-2. Ch?n `app.js` ? bi?u t�?ng b�t ch? **Edit this file** (ho?c nh?n `.` �? m? github.dev) ? c?p nh?t `LOVE_CONFIG`.
-3. Ch?n **Commit changes**, vi?t m� t? r? n?i dung v?a s?a, commit l�n `main` n?u l� ch? repo ho?c g?i pull request.
-4. Th�m ?nh / nh?c: v�o `img/` ho?c `music/` ? **Add file ? Upload files**, ch?n file ? commit. Ki?m tra quy?n ph�n ph?i tr�?c khi ��ng.
-5. N?u d�ng workflow GitHub Pages, danh s�ch nh?c ��?c t?o t? �?ng khi tri?n khai. N?u ch?n tri?n khai t? nh�nh, c?p nh?t `music/playlist.json` ho?c danh s�ch `music.files` th? c�ng.
+1. Đăng nhập GitHub, mở [repository](https://github.com/duongdvh/DemNgayYeu) hoặc fork về tài khoản của bạn.
+2. Chọn `app.js` → biểu tượng bút chì **Edit this file** (hoặc nhấn `.` để mở github.dev) → cập nhật `LOVE_CONFIG`.
+3. Chọn **Commit changes**, viết mô tả rõ nội dung vừa sửa, commit lên `main` nếu là chủ repo hoặc gửi pull request.
+4. Thêm ảnh / nhạc: vào `img/` hoặc `music/` → **Add file → Upload files**, chọn file → commit. Kiểm tra quyền phân phối trước khi đăng.
+5. Nếu dùng workflow GitHub Pages, danh sách nhạc được tạo tự động khi triển khai. Nếu chọn triển khai từ nhánh, cập nhật `music/playlist.json` hoặc danh sách `music.files` thủ công.
 
-### 7. ��a website l�n GitHub Pages
+### 7. Đưa website lên GitHub Pages
 
-**�? xu?t: GitHub Actions** � t? qu�t th� m?c nh?c m?i l?n push.
+**Đề xuất: GitHub Actions** — tự quét thư mục nhạc mỗi lần push.
 
-1. V�o **Settings ? Pages**, m?c **Build and deployment ? Source** ch?n **GitHub Actions**.
-2. V�o **Actions** ? workflow `Deploy DemNgayYeu to GitHub Pages` ? **Run workflow** (ho?c push l�n `main`).
-3. Ch? hai job `build` v� `deploy` th�nh c�ng. M? URL hi?n th? t?i Settings ? Pages. �?a ch? m?c �?nh c?a repo n�y l� `https://duongdvh.github.io/DemNgayYeu/`.
+1. Vào **Settings → Pages**, mục **Build and deployment → Source** chọn **GitHub Actions**.
+2. Vào **Actions** → workflow `Deploy DemNgayYeu to GitHub Pages` → **Run workflow** (hoặc push lên `main`).
+3. Chờ hai job `build` và `deploy` thành công. Mở URL hiển thị tại Settings → Pages. Địa chỉ mặc định của repo này là `https://duongdvh.github.io/DemNgayYeu/`.
 
-**C�ch ��n gi?n:** ch?n **Deploy from a branch ? main ? /(root) ? Save**. Khi d�ng c�ch n�y, manifest s? kh�ng ��?c t? qu�t; c?n commit `music/playlist.json` c�ng n?i dung nh?c ho?c d�ng `music.files` trong `app.js`.
+**Cách đơn giản:** chọn **Deploy from a branch → main → /(root) → Save**. Khi dùng cách này, manifest sẽ không được tự quét; cần commit `music/playlist.json` cùng nội dung nhạc hoặc dùng `music.files` trong `app.js`.
 
-**�?y thay �?i t? m�y t�nh:**
+**Đẩy thay đổi từ máy tính:**
 
 ```bash
 git add .
@@ -135,29 +135,29 @@ git commit -m "Customize love diary"
 git push origin main
 ```
 
-V?i b?n fork, `origin` s? tr? t?i repo fork. Thay �?i GitHub Pages c� th? c?n v�i ph�t; t?i l?i trang ho?c d�ng Ctrl+F5. T?t c? li�n k?t n?i b? �?u t��ng �?i n�n website ch?y ��ng d�?i ��?ng d?n `/DemNgayYeu/`.
+Với bản fork, `origin` sẽ trỏ tới repo fork. Thay đổi GitHub Pages có thể cần vài phút; tải lại trang hoặc dùng Ctrl+F5. Tất cả liên kết nội bộ đều tương đối nên website chạy đúng dưới đường dẫn `/DemNgayYeu/`.
 
-### 8. Kh?c ph?c l?i th�?ng g?p
+### 8. Khắc phục lỗi thường gặp
 
-| L?i | C�ch kh?c ph?c |
+| Lỗi | Cách khắc phục |
 | --- | --- |
-| Kh�ng ph�t nh?c | M? kh�a r?i nh?n Ph�t; ki?m tra file c� t?n t?i, �?nh d?ng v� t�n. |
-| Nh?c m?i kh�ng xu?t hi?n | T?o l?i manifest ho?c ch? workflow ch?y; n?u deploy t? branch th? c?n c?p nh?t playlist th? c�ng. |
-| ?nh kh�ng hi?n | Ki?m tra URL, t�n file v� �u�i ?nh; d�ng ��?ng d?n `img/ten-anh.jpg`. |
-| Ng�y kh�ng ��ng | Ki?m tra chu?i ISO `startDate` v� m�i gi?; ng�y trong t��ng lai hi?n th? 0. |
-| GitHub Pages 404 | Ki?m tra Source, nh�nh v� Actions; `index.html` ph?i ? th� m?c g?c. |
-| �?i t�n m� v?n hi?n d? li?u checklist c? | X�a c�c kh�a localStorage c?a DemNgayYeu sau khi sao l�u d? li?u c?n gi?. |
+| Không phát nhạc | Mở khóa rồi nhấn Phát; kiểm tra file có tồn tại, định dạng và tên. |
+| Nhạc mới không xuất hiện | Tạo lại manifest hoặc chờ workflow chạy; nếu deploy từ branch thì cần cập nhật playlist thủ công. |
+| Ảnh không hiện | Kiểm tra URL, tên file và đuôi ảnh; dùng đường dẫn `img/ten-anh.jpg`. |
+| Ngày không đúng | Kiểm tra chuỗi ISO `startDate` và múi giờ; ngày trong tương lai hiển thị 0. |
+| GitHub Pages 404 | Kiểm tra Source, nhánh và Actions; `index.html` phải ở thư mục gốc. |
+| Đổi tên mà vẫn hiện dữ liệu checklist cũ | Xóa các khóa localStorage của DemNgayYeu sau khi sao lưu dữ liệu cần giữ. |
 
-### 9. Gi?y ph�p & quy?n ri�ng t�
+### 9. Giấy phép & quyền riêng tư
 
-M? ngu?n ��?c ph�t h�nh theo **MIT**; gi? l?i th�ng b�o b?n quy?n v� gi?y ph�p khi sao ch�p. N?i dung nh?c, ?nh v� t� li?u b�n th? ba c� quy?n ri�ng �?c l?p; xem [ASSET-LICENSES.md](ASSET-LICENSES.md). GitHub Pages l� website public: ch? chia s? d? li?u �? �?ng ? c�ng khai. D? li?u t��ng t�c ? tr?nh duy?t c� th? m?t khi x�a cookies/site data ho?c chuy?n thi?t b?.
+Mã nguồn được phát hành theo **MIT**; giữ lại thông báo bản quyền và giấy phép khi sao chép. Nội dung nhạc, ảnh và tư liệu bên thứ ba có quyền riêng độc lập; xem [ASSET-LICENSES.md](ASSET-LICENSES.md). GitHub Pages là website public: chỉ chia sẻ dữ liệu đã đồng ý công khai. Dữ liệu tương tác ở trình duyệt có thể mất khi xóa cookies/site data hoặc chuyển thiết bị.
 
 </details>
 
 <details>
-<summary>???? English � Complete guide</summary>
+<summary>🇬🇧 English — Complete guide</summary>
 
-## ???? English
+## 🇬🇧 English
 
 ### Features
 
@@ -165,7 +165,7 @@ Live day, hour, minute and second counter; automatically calculated milestones; 
 
 ### Run locally
 
-Download the repository using **Code ? Download ZIP**, extract and open `index.html` in a current browser. If the browser blocks fetching a local playlist JSON from `file://`, use the local audio picker or configure filenames in `app.js`.
+Download the repository using **Code → Download ZIP**, extract and open `index.html` in a current browser. If the browser blocks fetching a local playlist JSON from `file://`, use the local audio picker or configure filenames in `app.js`.
 
 For a proper local HTTP server, install Node.js and Git, then:
 
@@ -191,9 +191,9 @@ Place authorized MP3/audio files anywhere inside `music/`. Run `node scripts/gen
 
 ### GitHub-only editing and deployment
 
-Fork this public repository, then open `app.js` and use **Edit this file** to edit the configuration. Commit changes. Upload authorized photos in `img/` and audio in `music/` using **Add file ? Upload files**. With GitHub Actions, the manifest is created automatically for each deployment. When using deploy-from-branch, update `music/playlist.json` yourself or set `music.files` in `app.js`.
+Fork this public repository, then open `app.js` and use **Edit this file** to edit the configuration. Commit changes. Upload authorized photos in `img/` and audio in `music/` using **Add file → Upload files**. With GitHub Actions, the manifest is created automatically for each deployment. When using deploy-from-branch, update `music/playlist.json` yourself or set `music.files` in `app.js`.
 
-Enable **Settings ? Pages ? Source ? GitHub Actions** and then run the included `Deploy DemNgayYeu to GitHub Pages` workflow. After a successful build/deploy, open the URL shown in Pages. Alternatively use **Deploy from a branch ? main ? /(root)**; no automatic audio discovery in branch mode. Push future changes using `git add .`, `git commit -m "Customize diary"`, `git push origin main`.
+Enable **Settings → Pages → Source → GitHub Actions** and then run the included `Deploy DemNgayYeu to GitHub Pages` workflow. After a successful build/deploy, open the URL shown in Pages. Alternatively use **Deploy from a branch → main → /(root)**; no automatic audio discovery in branch mode. Push future changes using `git add .`, `git commit -m "Customize diary"`, `git push origin main`.
 
 Troubleshooting: for 404, confirm Pages source and `index.html`; for blocked playback, interact with the Play button and check audio paths; for stale settings, refresh or reset local data; for missing images, validate case-sensitive paths. See [GitHub Pages documentation](https://docs.github.com/en/pages) for more.
 

@@ -1,3 +1,3 @@
-# ?nh / Images
+# Ảnh / Images
 
-Th�m ?nh c?a hai b?n v�o th� m?c n�y n?u mu?n d�ng tr�n web, r?i c?p nh?t `LOVE_CONFIG.boy.avatar`, `LOVE_CONFIG.girl.avatar` ho?c `LOVE_CONFIG.polaroids` trong `app.js`, v� d? `img/ban-nam.jpg`. Kh�ng ��ng ?nh c� nh�n l�n repository public n?u ch�a c� s? �?ng ?.
+Thêm ảnh của hai bạn vào thư mục này nếu muốn dùng trên web, rồi cập nhật `LOVE_CONFIG.boy.avatar`, `LOVE_CONFIG.girl.avatar` hoặc `LOVE_CONFIG.polaroids` trong `app.js`, ví dụ `img/ban-nam.jpg`. Không đăng ảnh cá nhân lên repository public nếu chưa có sự đồng ý.
