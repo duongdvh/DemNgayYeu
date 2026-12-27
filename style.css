@@ -222,3 +222,77 @@
 @media (min-width: 761px) and (max-width: 950px), (max-width: 365px) {
   .moods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Illustrations and the short, composited heart animation. */
+.couple-portraits {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.couple-portraits img {
+  width: clamp(45px, 5vw, 64px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--soft);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.heart-control { position: relative; display: inline-flex; touch-action: manipulation; }
+.heart-effects {
+  --heart-color-1: #b16595;
+  --heart-color-2: #9064b3;
+  --heart-color-3: #cb7f86;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.flying-heart {
+  position: absolute;
+  top: 24%;
+  left: calc(50% - .5em);
+  color: var(--heart-color);
+  line-height: 1;
+  opacity: 0;
+  animation: heart-float 680ms cubic-bezier(.2,.65,.35,1) var(--heart-delay) both;
+}
+@keyframes heart-float {
+  0% { transform: translate(0, 0) scale(.65); opacity: 0; }
+  18% { opacity: .9; }
+  100% {
+    transform: translate(var(--heart-x), calc(-1 * var(--heart-y))) rotate(var(--heart-rotation)) scale(.84);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flying-heart { animation: none; }
+}
+.memory-examples {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.memory-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.memory-examples figure {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.memory-examples img {
+  width: 100%;
+  height: auto;
+  max-height: 245px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.memory-examples figcaption { padding: 9px 11px; font-size: .88rem; }

@@ -18,9 +18,9 @@ Bản mẫu dùng chung giao diện với nhật ký. Thay đổi trong bản m�
 | --- | --- |
 | Chuyện hôm nay | Chọn tâm trạng bằng emoji, đọc câu hỏi đổi theo ngày Việt Nam và lưu ý tưởng hẹn hò vào kế hoạch. |
 | Thời gian bên nhau | Xem số ngày, giờ, phút, giây và tiến độ đến các cột mốc. Ngày kỷ niệm hằng năm theo giờ Việt Nam. Nếu bắt đầu ngày 29/2, năm không nhuận dùng 28/2. |
-| Nhật ký | Thêm, sửa hoặc xóa ảnh kỷ niệm. Ảnh có thể dùng đường dẫn hoặc tệp PNG, JPEG, WebP, GIF tối đa 700 KB mỗi ảnh. |
+| Nhật ký | Thêm, sửa hoặc xóa ảnh kỷ niệm. Hai ảnh minh họa có giấy phép CC0 được hiển thị riêng bên dưới. Ảnh có thể dùng đường dẫn hoặc tệp PNG, JPEG, WebP, GIF tối đa 700 KB mỗi ảnh. |
 | Hoạt động cặp đôi | Dùng vòng quay ăn gì, đi đâu, lọ sao, ôm SOS, voucher, checklist, thư tay và viên nang thời gian. |
-| Trò chơi và chia sẻ | Chơi bắt tim, lật hình, đo ăn ý, tải Story PNG 9:16 hoặc sao chép liên kết. |
+| Trò chơi và chia sẻ | Chơi bắt tim, lật hình, đo ăn ý, tải ảnh Story PNG 9:16 hoặc sao chép liên kết. Nút thả tim có hiệu ứng nhẹ và tôn trọng cài đặt giảm chuyển động. |
 | Nhạc và giao diện | Chọn một trong bốn bảng màu Pastel, Xanh biển, Đêm và Hoàng hôn. Phát nhạc từ danh sách dự án hoặc chọn tệp âm thanh trên máy. |
 | Sao lưu | Xuất và khôi phục JSON cho tâm trạng hôm nay, kỷ niệm, kế hoạch, voucher, lượt tim, vòng quay, điểm bắt tim và giao diện. |
 
@@ -97,4 +97,4 @@ A Vietnamese static couple diary with a live counter, annual anniversaries, a da
 
 ## Giấy phép
 
-Mã nguồn dùng giấy phép [MIT](LICENSE). Xem [ASSET-LICENSES.md](ASSET-LICENSES.md) trước khi phân phối ảnh hoặc âm thanh của bên thứ ba.
+Mã nguồn dùng giấy phép [MIT](LICENSE). Xem [ASSET-LICENSES.md](ASSET-LICENSES.md) để biết nguồn ảnh minh họa và giấy phép tài nguyên.

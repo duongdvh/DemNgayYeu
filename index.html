@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f6fc">
   <title>Đếm ngày yêu</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </head>
 <body>
   <div id="lock" class="lock-screen">
@@ -38,13 +38,20 @@
     <section class="hero" aria-labelledby="couple-name">
       <div class="hero-intro">
         <p class="eyebrow" data-text="heroLabel"></p>
+        <div class="couple-portraits">
+          <img src="img/nguoi-1.webp" width="64" height="64" alt="Chân dung minh họa Người 1" decoding="async">
+          <img src="img/nguoi-2.webp" width="64" height="64" alt="Chân dung minh họa Người 2" decoding="async">
+        </div>
         <h1 id="couple-name"></h1>
         <p class="date-line">Bên nhau từ <time id="start-date"></time></p>
         <div class="quote">
           <p id="quote"></p>
           <div class="button-row">
             <button id="new-quote" class="ghost">Lời nhắn khác</button>
-            <button id="heart" class="soft" aria-label="Thả tim">♥ <span id="heart-count">0</span></button>
+            <span class="heart-control">
+              <button id="heart" type="button" class="soft" aria-label="Thả tim">♥ <span id="heart-count">0</span></button>
+              <span id="heart-effects" class="heart-effects" aria-hidden="true"></span>
+            </span>
           </div>
         </div>
       </div>
@@ -64,7 +71,7 @@
         <div class="today-card">
           <h3>Hôm nay bạn thấy sao?</h3>
           <div id="moods" class="moods" aria-label="Tâm trạng hôm nay" role="group"></div>
-          <p id="mood-status" class="small muted" role="status">Chọn một tâm trạng cho hôm nay.</p>
+          <p id="mood-status" class="small muted" role="status">Chọn tâm trạng của bạn hôm nay.</p>
         </div>
         <div class="today-card">
           <h3>Câu hỏi cho hai đứa</h3>
@@ -85,7 +92,7 @@
       <div class="section-head"><div><h2>Giai điệu tình yêu</h2></div><span id="track-counter" class="pill">0 / 0</span></div>
       <div class="music-layout"><div class="record" id="record"><span>♥</span></div><div class="track-info"><h3 id="track-title">Chưa có nhạc</h3><p id="music-status" class="muted" role="status">Thêm tệp nhạc để bắt đầu.</p><audio id="audio" preload="metadata"></audio><label class="sr-only" for="track-select">Chọn bài</label><select id="track-select"></select><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Vị trí phát"><span id="duration">0:00</span></div><div class="player-controls"><button id="prev" aria-label="Bài trước">⏮</button><button id="play" class="primary" aria-label="Phát hoặc tạm dừng">▶ Phát</button><button id="next" aria-label="Bài tiếp theo">⏭</button><button id="shuffle" aria-pressed="false" aria-label="Phát ngẫu nhiên">🔀</button></div><div class="volume"><label for="volume">Âm lượng</label><input id="volume" type="range" min="0" max="100" value="70"></div></div></div>
       <div class="button-row file-actions"><label class="file-button">+ Chọn MP3 <input id="pick-files" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac,.aac,.opus" multiple></label><label class="file-button">📁 Chọn thư mục <input id="pick-folder" type="file" webkitdirectory multiple></label></div>
-      <p class="small muted">Nhạc sẽ tự chuyển bài và lặp danh sách. Nếu trình duyệt chặn tự phát, hãy nhấn Phát.</p>
+      <p class="small muted">Nhạc tự chuyển bài và lặp lại danh sách. Nếu trình duyệt chặn phát tự động, hãy bấm Phát.</p>
     </section>
     <div class="columns">
       <section id="dates" class="panel"><div class="section-head"><h2>Vòng quay hẹn hò</h2><select id="wheel-category" aria-label="Chủ đề"><option value="food">Ăn gì?</option><option value="place">Đi đâu?</option></select></div><div class="wheel-wrap"><span class="pointer" aria-hidden="true">▼</span><canvas id="wheel" width="360" height="360" aria-label="Vòng quay lựa chọn"></canvas></div><p id="wheel-result" class="muted center" aria-live="polite">Hãy quay để chọn một cuộc hẹn.</p><button class="primary wide" id="spin">Quay ngay</button><form id="wheel-add" class="inline-form"><input id="wheel-input" maxlength="50" placeholder="Thêm lựa chọn" aria-label="Thêm lựa chọn"><button type="submit">Thêm</button></form><div id="wheel-chips" class="chips"></div></section>
@@ -93,7 +100,23 @@
       <section id="plans" class="panel"><div class="section-head"><h2>Kế hoạch cùng nhau</h2><span class="pill" id="bucket-progress"></span></div><progress id="bucket-bar" max="1" value="0"></progress><ul id="bucket-list" class="list"></ul><form id="bucket-form" class="inline-form"><input id="bucket-input" placeholder="Dự định mới" maxlength="100" required aria-label="Dự định mới"><button type="submit">Thêm</button></form></section>
       <section class="panel"><div class="section-head"><h2>Ví voucher</h2><button id="reset-coupons" class="ghost">Làm mới</button></div><div id="coupons" class="coupons"></div></section>
     </div>
-    <section id="memories" class="panel memory-panel"><div class="section-head"><h2>Ảnh kỷ niệm</h2><button id="add-memory" class="ghost">+ Thêm ảnh</button></div><div id="memories-grid" class="memories"></div></section>
+    <section id="memories" class="panel memory-panel">
+      <div class="section-head"><h2>Ảnh kỷ niệm</h2><button id="add-memory" class="ghost">+ Thêm ảnh</button></div>
+      <div id="memories-grid" class="memories"></div>
+      <div class="memory-examples" aria-labelledby="memory-examples-title">
+        <h3 id="memory-examples-title">Ảnh minh họa</h3>
+        <div class="memory-examples-grid">
+          <figure>
+            <img src="img/mau-ca-phe.webp" width="720" height="480" alt="Tách cà phê đặt trên bàn gỗ" loading="lazy" decoding="async">
+            <figcaption>Một buổi hẹn cà phê</figcaption>
+          </figure>
+          <figure>
+            <img src="img/mau-hoang-hon.webp" width="720" height="397" alt="Mây và ánh hoàng hôn trên bãi biển Coral" loading="lazy" decoding="async">
+            <figcaption>Ngắm hoàng hôn bên biển</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
     <section class="panel"><h2>Thư tay &amp; viên nang thời gian</h2><div id="letters" class="letters"></div></section>
     <section class="panel"><h2>Cột mốc tình yêu</h2><p id="anniversary" class="message" hidden></p><p id="next-milestone" class="muted"></p><progress id="milestone-progress" max="100" value="0"></progress><div id="milestones" class="milestones"></div></section>
     <section id="games" class="panel"><h2>Góc trò chơi cặp đôi</h2><div class="game-tabs" aria-label="Trò chơi"><button data-game="catch" aria-pressed="true">♥ Bắt tim</button><button data-game="memory" aria-pressed="false">🃏 Lật hình</button><button data-game="quiz" aria-pressed="false">💞 Đo ăn ý</button></div><div id="game" class="game" aria-live="polite"></div></section>
