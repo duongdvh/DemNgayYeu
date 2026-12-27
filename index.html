@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff2f5">
+  <meta name="theme-color" content="#f4f1e8">
   <title>Đếm ngày yêu</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <script src="app.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <div id="lock" class="lock-screen">
@@ -27,22 +27,36 @@
   </div>
   <header class="topbar">
     <a class="brand" href="#home"><span class="brand-mark">♥</span><span data-text="title"></span></a>
-    <div class="toolbar"><label class="sr-only" for="theme">Giao diện</label><select id="theme" aria-label="Giao diện"><option value="dreamy">🌸 Hồng</option><option value="skyblue">☁️ Trời xanh</option><option value="galaxy">🌙 Đêm</option><option value="sunset">🍑 Hoàng hôn</option></select><button id="share" class="ghost">Chia sẻ</button></div>
+    <nav class="header-nav" aria-label="Mục chính"><a href="#today">Hôm nay</a><a href="#plans">Kế hoạch</a><a href="#memories">Kỷ niệm</a></nav>
+    <div class="toolbar"><label class="sr-only" for="theme">Giao diện</label><select id="theme" aria-label="Giao diện"><option value="dreamy">Xanh rêu</option><option value="skyblue">Xanh biển</option><option value="galaxy">Đêm</option><option value="sunset">Hoàng hôn</option></select><button id="share" class="ghost">Chia sẻ</button></div>
   </header>
   <main id="home" class="shell" inert>
     <aside id="demo-banner" class="demo-banner" hidden>
       <p><strong>Chế độ trải nghiệm</strong><span> Dữ liệu mẫu sẽ mất khi tải lại trang.</span></p>
       <a href="./">Về nhật ký của bạn</a>
     </aside>
-    <section class="hero">
-      <p class="eyebrow" data-text="heroLabel"></p>
-      <h1 id="couple-name"></h1>
-      <div class="date-line">Kể từ <time id="start-date"></time></div>
-      <div class="day-count"><span id="days">0</span><span> ngày</span></div>
-      <div class="clock" aria-label="Thời gian đã bên nhau"><span id="hours">00</span><i>:</i><span id="minutes">00</span><i>:</i><span id="seconds">00</span></div>
-      <div class="clock-labels"><span>Giờ</span><span>Phút</span><span>Giây</span></div>
-      <p class="muted" id="clock-detail"></p>
-      <div class="quote"><p id="quote"></p><div class="button-row"><button id="new-quote" class="ghost">Lời nhắn khác</button><button id="heart" class="soft">♥ <span id="heart-count">0</span></button></div></div>
+    <section class="hero" aria-labelledby="couple-name">
+      <div class="hero-intro">
+        <p class="eyebrow" data-text="heroLabel"></p>
+        <h1 id="couple-name"></h1>
+        <p class="date-line">Bên nhau từ <time id="start-date"></time></p>
+        <div class="quote">
+          <p id="quote"></p>
+          <div class="button-row">
+            <button id="new-quote" class="ghost">Lời nhắn khác</button>
+            <button id="heart" class="soft" aria-label="Thả tim">♥ <span id="heart-count">0</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-counter">
+        <div class="day-count"><span id="days">0</span><span>ngày bên nhau</span></div>
+        <div class="clock" aria-label="Giờ, phút và giây lẻ">
+          <div><span id="hours">00</span><small>Giờ</small></div>
+          <div><span id="minutes">00</span><small>Phút</small></div>
+          <div><span id="seconds">00</span><small>Giây</small></div>
+        </div>
+        <p id="clock-detail"></p>
+      </div>
     </section>
     <section id="today" class="panel today" aria-labelledby="today-title">
       <h2 id="today-title">Chuyện hôm nay</h2>
@@ -68,7 +82,7 @@
       </div>
     </section>
     <section id="music" class="panel">
-      <div class="section-head"><div><p class="eyebrow">OUR PLAYLIST</p><h2>Giai điệu tình yêu</h2></div><span id="track-counter" class="pill">0 / 0</span></div>
+      <div class="section-head"><div><h2>Giai điệu tình yêu</h2></div><span id="track-counter" class="pill">0 / 0</span></div>
       <div class="music-layout"><div class="record" id="record"><span>♥</span></div><div class="track-info"><h3 id="track-title">Chưa có nhạc</h3><p id="music-status" class="muted" role="status">Thêm tệp nhạc để bắt đầu.</p><audio id="audio" preload="metadata"></audio><label class="sr-only" for="track-select">Chọn bài</label><select id="track-select"></select><div class="progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Vị trí phát"><span id="duration">0:00</span></div><div class="player-controls"><button id="prev" aria-label="Bài trước">⏮</button><button id="play" class="primary" aria-label="Phát hoặc tạm dừng">▶ Phát</button><button id="next" aria-label="Bài tiếp theo">⏭</button><button id="shuffle" aria-pressed="false" aria-label="Phát ngẫu nhiên">🔀</button></div><div class="volume"><label for="volume">Âm lượng</label><input id="volume" type="range" min="0" max="100" value="70"></div></div></div>
       <div class="button-row file-actions"><label class="file-button">+ Chọn MP3 <input id="pick-files" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac,.aac,.opus" multiple></label><label class="file-button">📁 Chọn thư mục <input id="pick-folder" type="file" webkitdirectory multiple></label></div>
       <p class="small muted">Nhạc sẽ tự chuyển bài và lặp danh sách. Nếu trình duyệt chặn tự phát, hãy nhấn Phát.</p>
@@ -79,7 +93,7 @@
       <section id="plans" class="panel"><div class="section-head"><h2>Kế hoạch cùng nhau</h2><span class="pill" id="bucket-progress"></span></div><progress id="bucket-bar" max="1" value="0"></progress><ul id="bucket-list" class="list"></ul><form id="bucket-form" class="inline-form"><input id="bucket-input" placeholder="Dự định mới" maxlength="100" required aria-label="Dự định mới"><button type="submit">Thêm</button></form></section>
       <section class="panel"><div class="section-head"><h2>Ví voucher</h2><button id="reset-coupons" class="ghost">Làm mới</button></div><div id="coupons" class="coupons"></div></section>
     </div>
-    <section id="memories" class="panel"><div class="section-head"><h2>Ảnh kỷ niệm</h2><button id="add-memory" class="ghost">+ Thêm ảnh</button></div><div id="memories-grid" class="memories"></div></section>
+    <section id="memories" class="panel memory-panel"><div class="section-head"><h2>Ảnh kỷ niệm</h2><button id="add-memory" class="ghost">+ Thêm ảnh</button></div><div id="memories-grid" class="memories"></div></section>
     <section class="panel"><h2>Thư tay &amp; viên nang thời gian</h2><div id="letters" class="letters"></div></section>
     <section class="panel"><h2>Cột mốc tình yêu</h2><p id="anniversary" class="message" hidden></p><p id="next-milestone" class="muted"></p><progress id="milestone-progress" max="100" value="0"></progress><div id="milestones" class="milestones"></div></section>
     <section id="games" class="panel"><h2>Góc trò chơi cặp đôi</h2><div class="game-tabs" aria-label="Trò chơi"><button data-game="catch" aria-pressed="true">♥ Bắt tim</button><button data-game="memory" aria-pressed="false">🃏 Lật hình</button><button data-game="quiz" aria-pressed="false">💞 Đo ăn ý</button></div><div id="game" class="game" aria-live="polite"></div></section>
@@ -94,7 +108,7 @@
     </section>
     <footer><p data-text="footer"></p><button id="story" class="ghost">Tải ảnh Story 9:16</button></footer>
   </main>
-  <nav class="bottom-nav" aria-label="Điều hướng"><a href="#home">♥ Yêu</a><a href="#today">✦ Hôm nay</a><a href="#music">♫ Nhạc</a><a href="#dates">◎ Quay</a><a href="#memories">▧ Ảnh</a><a href="#games">◇ Chơi</a></nav>
+  <nav class="bottom-nav" aria-label="Điều hướng"><a href="#home">Trang đầu</a><a href="#today">Hôm nay</a><a href="#music">Nhạc</a><a href="#dates">Hẹn hò</a><a href="#memories">Ảnh</a><a href="#games">Chơi</a></nav>
   <dialog id="dialog"><div class="section-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" aria-label="Đóng">✕</button></form></div><div id="dialog-body"></div></dialog>
   <div id="toast" role="status" class="toast" hidden></div>
   <noscript>Bạn cần bật JavaScript để sử dụng trang web.</noscript>
