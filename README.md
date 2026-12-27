@@ -271,11 +271,57 @@ Repo có [workflow GitHub Pages](.github/workflows/pages.yml). Trong **Settings 
 | `music/` | Danh sách phát và các tệp âm thanh được phép phân phối. |
 | `scripts/` | Tạo danh sách nhạc và kiểm tra mã. |
 
+## Quy tắc đặt tên và commit
+
+Các quy ước dưới đây được tổng hợp từ repo hiện tại và dùng cho thay đổi mới. Không đổi hàng loạt tên tệp, dữ liệu người dùng hoặc lịch sử cũ chỉ để khớp quy tắc.
+
+### Quy tắc đặt tên
+
+- Giữ nguyên tên điểm vào `index.html`, `app.js`, `style.css`, `README.md`, `ASSET-LICENSES.md`; thư mục ảnh là `img/`, nhạc là `music/`, kiểm thử là `scripts/`. `style.css` của repo này là tên số ít.
+- Với tệp/thư mục mới, ưu tiên chữ thường và **kebab-case**, ví dụ `anh-ky-niem.webp`, `test-customization.mjs`. Các tệp nhạc đã có có thể chứa khoảng trắng hoặc ngoặc; không đổi tên nếu chưa cập nhật tham chiếu, manifest và giấy phép.
+- Dùng **camelCase** cho biến và hàm JavaScript như `startDate`, `dailyQuestions`, `renderMilestones`; giữ các hằng số hiện có như `LOVE_CONFIG` theo **UPPER_SNAKE_CASE**.
+- `id` HTML và class CSS mới dùng **kebab-case**, ví dụ `backup-panel`, `content-settings-form`; mỗi `id` phải duy nhất và khớp tham chiếu trong `app.js`.
+- Nếu tạo nhánh cho thay đổi, dùng tên mô tả như `fix/backup-restore` hoặc `feat/diary-settings`. Đây là quy ước đề xuất cho nhánh mới; không đổi nhánh `main`.
+- Tên tệp và đường dẫn trên GitHub Pages phân biệt chữ hoa/thường. Khi thật sự cần đổi tên tài nguyên, cập nhật mọi tham chiếu và kiểm tra nhạc/ảnh sau triển khai.
+
+### Quy tắc commit khi sửa mã
+
+Lịch sử hiện có cả thông điệp mô tả trực tiếp và một số tiền tố kiểu `feat:`; không phải mọi commit cũ đều theo cùng một chuẩn. **Quy tắc áp dụng cho commit mới từ đây:** viết tiêu đề ngắn bằng tiếng Anh, bắt đầu bằng động từ nguyên mẫu và mô tả thay đổi cụ thể, ví dụ:
+
+```text
+Add image conversion options
+Fix mobile download button
+Update contributor documentation
+```
+
+- Ưu tiên một thay đổi có liên quan cho mỗi commit; không dùng tiêu đề mơ hồ như `update`, `fix` hoặc `changes`. Có thể thêm phần mô tả bên dưới sau một dòng trống để giải thích lý do, ảnh hưởng và cách kiểm tra.
+- Trước khi commit, kiểm tra `git status`, `git diff`, chạy các kiểm tra phù hợp và rà soát để không đưa mật khẩu, token, dữ liệu cá nhân hoặc tệp không cần thiết lên repo công khai.
+- Chỉ commit những tệp thuộc phạm vi thay đổi. Nếu dùng mã hoặc tài nguyên từ bên ngoài, kiểm tra quyền sử dụng và điều kiện giấy phép, giữ thông báo bản quyền và cập nhật phần ghi nguồn khi cần.
+- Không tự đổi tác giả, xóa ghi công hoặc viết lại lịch sử đã chia sẻ. Nếu có đồng tác giả thật sự, chỉ thêm `Co-authored-by: Tên <email>` khi thông tin đó chính xác và được đồng ý; không tự nhận đồng tác giả.
+- Trên GitHub, dùng **Commit changes…**, nhập tiêu đề theo quy tắc và chọn nhánh phù hợp. Trên máy tính, ví dụ:
+
+```bash
+git status
+git diff
+git add duong-dan/tep-da-sua
+git diff --cached
+git commit -m "Fix mobile download button"
+git push origin ten-nhanh
+```
+
+Thay đường dẫn và tên nhánh bằng giá trị thực tế; `git diff --cached` hiển thị đúng phần đã chuẩn bị commit. Đối với thay đổi lớn, tạo nhánh và mở pull request để xem lại trước khi gộp; với repo cá nhân, có thể cập nhật `main` theo quy trình hiện tại.
+
 ## English quick start
 
 A Vietnamese static couple diary with a live counter, annual anniversaries, a daily mood check-in, conversation prompts, and date ideas you can save to a checklist.
 
 [Try the demo](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) with the labels Người 1 and Người 2. Demo changes are cleared on reload. For local use, run `python -m http.server 8080` and open `http://localhost:8080/`. Customize the site in `LOVE_CONFIG` in [app.js](app.js). The diary uses local browser storage with JSON backup and restore.
+
+### Naming and commit guidance
+
+Keep established file names and public URLs unchanged. For new names, use descriptive lowercase kebab-case for files, folders, HTML IDs and CSS classes (for example `image-preview`), JavaScript `camelCase` for variables and functions, and `UPPER_SNAKE_CASE` for constants where appropriate. Check existing conventions and references before renaming anything.
+
+For **new commits**, use a concise English imperative subject describing the change, such as `Add image conversion options`, `Fix mobile download button`, or `Update contributor documentation`. Existing history contains both plain subjects and occasional `feat:` prefixes; older commits are not rewritten. Review `git status`, `git diff` and `git diff --cached`, run relevant checks, keep each commit focused, and never commit secrets or private data. Respect third-party licenses and preserve attribution; add a `Co-authored-by` trailer only for a real consenting co-author.
 
 ## Tác giả
 
