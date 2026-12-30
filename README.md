@@ -1,4 +1,22 @@
+<p align="right"><a href="./README.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge"></a> <a href="./README.en.md"><img alt="English" src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge"></a></p>
+
 # 💕 Đếm Ngày Yêu
+<p align="center"><strong>Nhật ký cặp đôi với bộ đếm thời gian, ảnh và kế hoạch hẹn hò.</strong></p>
+
+<p align="center">[Xem website](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) · [GitHub](https://github.com/duongdvh/DemNgayYeu)</p>
+
+<p align="center"><img src="img/web-mau.webp" width="880" alt="Đếm Ngày Yêu"></p>
+
+<p align="center"><sub>Ảnh web mẫu có sẵn trong repository.</sub></p>
+
+| Điểm nổi bật | Nội dung |
+|---|---|
+| 01 | Bộ đếm và cột mốc |
+| 02 | Nhật ký và ảnh |
+| 03 | Sao lưu dữ liệu |
+
+---
+
 
 Nhật ký cặp đôi bằng tiếng Việt. Đếm thời gian bên nhau, lưu ảnh kỷ niệm và tìm một câu hỏi hoặc ý tưởng hẹn hò khi hai đứa chưa biết làm gì.
 
