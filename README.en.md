@@ -1,39 +1,102 @@
-<p align="right"><a href="./README.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge"></a> <a href="./README.en.md"><img alt="English" src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge"></a></p>
+<div align="right">
+  <a href="README.md"><img src="https://img.shields.io/badge/Tiếng_Việt-red" alt="Tiếng Việt"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-blue" alt="English"></a>
+</div>
 
 # Đếm Ngày Yêu
-<p align="center"><strong>Couple diary with time counters, photos and date planning.</strong></p>
 
-<p align="center">[Visit website](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) · [GitHub](https://github.com/duongdvh/DemNgayYeu)</p>
+Couple diary with time counters, photos and date plans.
+
+
+## Demo
 
 <p align="center"><img src="img/web-mau.webp" width="880" alt="Đếm Ngày Yêu"></p>
 
-<p align="center"><sub>Existing demo screenshot from the repository.</sub></p>
+Existing demo screenshot.
 
-| Highlight | Details |
-|---|---|
-| 01 | Counters and milestones |
-| 02 | Diary and photos |
-| 03 | Local data backup |
+[Open demo / view releases](https://duongdvh.github.io/DemNgayYeu/?demo=1#today)
 
----
+## Table of contents
 
+- [Introduction](#introduction)
+- [Features](#features)
+- [Technology](#technology)
+- [System requirements and installation](#system-requirements-and-installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Directory structure](#directory-structure)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [FAQ](#faq)
+- [License and contact](#license-and-contact)
 
-Couple diary with time counters, photos and date planning.
+## Introduction
 
-## English quick start
+For couples collecting memories, tracking milestones and planning activities together.
 
-A Vietnamese static couple diary with a live counter, annual anniversaries, a daily mood check-in, conversation prompts, and date ideas you can save to a checklist.
+## Features
 
-[Try the demo](https://duongdvh.github.io/DemNgayYeu/?demo=1#today) with the labels Người 1 and Người 2. Demo changes are cleared on reload. For local use, run `python -m http.server 8080` and open `http://localhost:8080/`. Customize the site in `LOVE_CONFIG` in [app.js](app.js). The diary uses local browser storage with JSON backup and restore.
+- Vietnam-time counters, milestones, photos, diary and messages.
+- Daily prompts/dates, wheels, coupons, checklist, games and Story images.
+- Four themes, local audio, JSON backup/restore; isolated demo mode.
 
-### Naming and commit guidance
+## Technology
 
-Keep established file names and public URLs unchanged. For new names, use descriptive lowercase kebab-case for files, folders, HTML IDs and CSS classes (for example `image-preview`), JavaScript `camelCase` for variables and functions, and `UPPER_SNAKE_CASE` for constants where appropriate. Check existing conventions and references before renaming anything.
+HTML, CSS, JavaScript, localStorage, GitHub Pages.
 
-For **new commits**, use a concise English imperative subject describing the change, such as `Add image conversion options`, `Fix mobile download button`, or `Update contributor documentation`. Existing history contains both plain subjects and occasional `feat:` prefixes; older commits are not rewritten. Review `git status`, `git diff` and `git diff --cached`, run relevant checks, keep each commit focused, and never commit secrets or private data. Respect third-party licenses and preserve attribution; add a `Co-authored-by` trailer only for a real consenting co-author.
+## System requirements and installation
 
+Requires a modern browser; no npm or build. For a local HTTP preview, install Git and Python 3, then run:
 
+```bash
+git clone https://github.com/duongdvh/DemNgayYeu.git
+cd DemNgayYeu
+python -m http.server 8080
+```
 
-## Source
+Open http://localhost:8080/. On Windows, use `py -m http.server 8080` if needed.
 
-[Project repository](https://github.com/duongdvh/DemNgayYeu)
+## Usage
+
+Open demo, choose a mood, save a date idea and open the plan. In the main diary, edit names/start date, content settings and backup/restore. GitHub Pages is public.
+
+## Configuration
+
+`LOVE_CONFIG` in `app.js`: `startDate` (default `2026-01-01T00:00:00+07:00`), `boy`, `girl`, `defaultTheme`, `allowQuickOpen`, `texts`, `polaroids`, `coupons`, `milestones`, `music`. Local saved data takes precedence. Photos in `img/`; authorized music in `music/`, run `node scripts/generate-playlist.mjs`. The decorative DDMM passcode is not security.
+
+## Directory structure
+
+- `index.html`
+- `app.js`
+- `style.css`
+- `img/`
+- `music/`
+- `scripts/`
+- `ASSET-LICENSES.md`
+
+## Testing
+
+```sh
+node scripts/check.mjs
+```
+
+## Roadmap
+
+[CẦN BỔ SUNG] — official roadmap not confirmed.
+
+## Contributing
+
+Dedicated `CONTRIBUTING.md`: [CẦN BỔ SUNG]. Open an issue or PR, keep the scope focused, verify changes and do not commit tokens or private data.
+
+## FAQ
+
+**Why don’t edits appear?** Check stored settings, demo mode and cache. **No audio?** Use HTTP instead of `file://`, press play; autoplay may be blocked.
+
+## License and contact
+
+See the terms and scope in the [existing LICENSE](LICENSE). This documentation does not modify licensing or asset rights.
+
+Repository owner / contact: [@duongdvh](https://github.com/duongdvh). Report issues via [Issues](https://github.com/duongdvh/DemNgayYeu/issues).
+
+**Detailed documentation before standardization:** [README.en.md](https://github.com/duongdvh/DemNgayYeu/blob/281e3f03d9c82e3c9087d76003e2c90f04677be7/README.en.md). Retained for advanced instructions and prior conventions; recheck against current source.
