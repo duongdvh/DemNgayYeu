@@ -16,21 +16,6 @@ Existing demo screenshot.
 
 [Open demo / view releases](https://duongdvh.github.io/DemNgayYeu/?demo=1#today)
 
-## Table of contents
-
-- [Introduction](#introduction)
-- [Features](#features)
-- [Technology](#technology)
-- [System requirements and installation](#system-requirements-and-installation)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Directory structure](#directory-structure)
-- [Testing](#testing)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [FAQ](#faq)
-- [License and contact](#license-and-contact)
-
 ## Introduction
 
 For couples collecting memories, tracking milestones and planning activities together.
